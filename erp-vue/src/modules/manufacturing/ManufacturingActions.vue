@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { Button, Dropdown } from "frappe-ui";
-import { computed, onMounted, ref } from "vue";
+import { Button } from "frappe-ui";
+import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 import { ApiError } from "../../api/client";
 import { can } from "../access/access";
 import { documentAction, makeFrom, type DocumentRow } from "../documents/documents.api";
 import { doctypeFor } from "../documents/doctypes";
 import { leaf } from "../buying/buying";
-import { masterOptions } from "../masters/masters.api";
+import AppLinkField from "../../components/ui/AppLinkField.vue";
+import type { LinkDoctype } from "../masters/definitions";
+import type { MasterOption } from "../masters/masters.api";
 
 // A work order's Start (move materials to work in progress), Consume, Finish (manufacture), Stop, Resume and Close;
 // a production plan's Make Work Orders and Make Material Request; a material request's Create Purchase Order, Stock
@@ -17,8 +19,20 @@ const props = defineProps<{ doc: DocumentRow; dirty: boolean }>();
 const emit = defineEmits<{ changed: [doc: DocumentRow]; error: [message: string] }>();
 const router = useRouter();
 const busy = ref(false);
-const suppliers = ref<{ id: string; name: string }[]>([]);
-const warehouses = ref<{ id: string; name: string }[]>([]);
+// An action that needs a supplier or warehouse first: the picker shows in place of the buttons.
+interface Choice {
+	label: string;
+	doctype: LinkDoctype;
+	pick: (option: MasterOption) => boolean;
+	go: (id: string) => Promise<void>;
+}
+const choice = ref<Choice | null>(null);
+const chosen = ref("");
+const choose = (next: Choice) => {
+	chosen.value = "";
+	choice.value = next;
+};
+const enabled = (option: MasterOption) => !option.disabled;
 
 const payload = computed(() => props.doc.payload ?? {});
 const number = (key: string) => Number(payload.value[key] ?? 0);
@@ -92,29 +106,9 @@ const act = (action: string) =>
 		else emit("changed", done);
 	});
 
-const supplierOptions = computed(() =>
-	suppliers.value.map((supplier) => ({
-		label: supplier.name,
-		onClick: () => make("Purchase Order", { supplierId: supplier.id }),
-	})),
-);
-
-const warehouseOptions = (pick: (warehouseId: string) => void) =>
-	warehouses.value.map((warehouse) => ({ label: warehouse.name, onClick: () => pick(warehouse.id) }));
 const blanketTarget = computed(() =>
 	payload.value.blanketOrderType === "Selling" ? "Sales Order" : "Purchase Order",
 );
-
-onMounted(async () => {
-	try {
-		if (is("Material Request"))
-			suppliers.value = (await masterOptions("Supplier")).filter((option) => !option.disabled);
-		if (is("Material Request") || is("Blanket Order"))
-			warehouses.value = (await masterOptions("Warehouse")).filter((option) => leaf(option));
-	} catch {
-		// The lists are a convenience; the API still decides.
-	}
-});
 </script>
 
 <template>
@@ -148,15 +142,46 @@ onMounted(async () => {
 			>Make Material Request</Button
 		>
 	</template>
-	<Dropdown v-if="show.order" :options="supplierOptions">
-		<Button variant="solid" :loading="busy">Create Purchase Order</Button>
-	</Dropdown>
-	<Dropdown
-		v-if="show.transfer"
-		:options="warehouseOptions((fromWarehouseId) => make('Stock Entry', { fromWarehouseId }))"
+	<template v-if="choice">
+		<AppLinkField
+			v-model="chosen"
+			:doctype="choice.doctype"
+			:pick="choice.pick"
+			:aria-label="choice.label"
+			:placeholder="choice.label"
+			class="w-56"
+		/>
+		<Button variant="subtle" :disabled="busy" @click="choice = null">Back</Button>
+		<Button variant="solid" :loading="busy" :disabled="!chosen" @click="choice.go(chosen)">Continue</Button>
+	</template>
+	<Button
+		v-if="show.order && !choice"
+		variant="solid"
+		:loading="busy"
+		@click="
+			choose({
+				label: 'Supplier',
+				doctype: 'Supplier',
+				pick: enabled,
+				go: (supplierId) => make('Purchase Order', { supplierId }),
+			})
+		"
+		>Create Purchase Order</Button
 	>
-		<Button variant="solid" :loading="busy">Create Stock Entry</Button>
-	</Dropdown>
+	<Button
+		v-if="show.transfer && !choice"
+		variant="solid"
+		:loading="busy"
+		@click="
+			choose({
+				label: 'Source Warehouse',
+				doctype: 'Warehouse',
+				pick: leaf,
+				go: (fromWarehouseId) => make('Stock Entry', { fromWarehouseId }),
+			})
+		"
+		>Create Stock Entry</Button
+	>
 	<Button v-if="show.issue" variant="solid" :loading="busy" @click="make('Stock Entry', {})"
 		>Create Stock Entry</Button
 	>
@@ -169,12 +194,20 @@ onMounted(async () => {
 			>Create Receipt</Button
 		>
 	</template>
-	<Dropdown
-		v-if="show.blanket"
-		:options="warehouseOptions((warehouseId) => make(blanketTarget, { warehouseId }))"
+	<Button
+		v-if="show.blanket && !choice"
+		variant="solid"
+		:loading="busy"
+		@click="
+			choose({
+				label: 'Warehouse',
+				doctype: 'Warehouse',
+				pick: leaf,
+				go: (warehouseId) => make(blanketTarget, { warehouseId }),
+			})
+		"
+		>Create {{ blanketTarget }}</Button
 	>
-		<Button variant="solid" :loading="busy">Create {{ blanketTarget }}</Button>
-	</Dropdown>
 	<Button v-if="show.schedule" variant="solid" :loading="busy" @click="make('Production Plan', {})"
 		>Create Production Plan</Button
 	>

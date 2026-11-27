@@ -5,7 +5,6 @@ import { clearSession, setSession } from "../../session";
 import { grants } from "../access/access";
 import type { DocumentRow } from "../documents/documents.api";
 import { masterFor } from "../masters/definitions";
-import { clearMasterOptions } from "../masters/masters.api";
 import { TRANSACTION_FORMS } from "../transactions/forms";
 import ProjectActions from "./ProjectActions.vue";
 
@@ -13,7 +12,6 @@ vi.mock("vue-router", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 beforeEach(() => {
 	setSession({ accessToken: "tok", refreshToken: "ref" });
-	clearMasterOptions();
 	vi.stubGlobal(
 		"fetch",
 		vi.fn(async () => new Response("[]", { status: 200, headers: { "Content-Type": "application/json" } })),

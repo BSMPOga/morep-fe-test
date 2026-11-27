@@ -1,48 +1,16 @@
 <script setup lang="ts">
 import { FormControl } from "frappe-ui";
-import { computed, ref, watch } from "vue";
+import { computed } from "vue";
+import AppLinkField from "../../components/ui/AppLinkField.vue";
 import type { Field } from "../../modules/masters/definitions";
-import { masterOptions, type MasterOption } from "../../modules/masters/masters.api";
 
-// One form field, drawn by its type. A link field's value is the linked row's id; it offers that doctype's rows by
-// name, filtered by the field's rule. The saved value stays selectable even when the rule would hide it now. A value
-// that is a name rather than an id (a field default like "Products") is swapped for that row's id once options load.
+// One form field, drawn by its type. A link field searches the linked doctype on the server (AppLinkField); its
+// value is the linked row's id.
 const props = defineProps<{ field: Field; disabled?: boolean; bare?: boolean }>();
 const model = defineModel<unknown>();
-const linkOptions = ref<MasterOption[]>([]);
-
-// A dynamic link's doctype can change (a party type chosen), so its options load again.
-watch(
-	() => props.field.link,
-	async (link) => {
-		linkOptions.value = [];
-		if (props.field.type !== "link" || !link) return;
-		await loadOptions(link);
-	},
-	{ immediate: true },
-);
-
-async function loadOptions(link: NonNullable<Field["link"]>) {
-	try {
-		linkOptions.value = await masterOptions(link);
-	} catch {
-		linkOptions.value = [];
-	}
-	const value = model.value ? String(model.value) : "";
-	if (value && !linkOptions.value.some((option) => option.id === value)) {
-		const named = linkOptions.value.find((option) => option.name === value);
-		if (named) model.value = named.id;
-	}
-}
 
 const selectOptions = computed(() => {
 	const current = model.value ? String(model.value) : "";
-	if (props.field.type === "link") {
-		const shown = linkOptions.value.filter(
-			(option) => option.id === current || (props.field.pick?.(option) ?? true),
-		);
-		return [{ label: "", value: "" }, ...shown.map((option) => ({ label: option.name, value: option.id }))];
-	}
 	const values = [...(props.field.options ?? [])];
 	const all = current && !values.includes(current) ? [current, ...values] : values;
 	return [{ label: "", value: "" }, ...all.map((value) => ({ label: value, value }))];
@@ -52,6 +20,10 @@ const selectOptions = computed(() => {
 const text = computed({
 	get: () =>
 		model.value == null ? "" : Array.isArray(model.value) ? model.value.join("\n") : String(model.value),
+	set: (value: string) => (model.value = value),
+});
+const link = computed({
+	get: () => (model.value == null ? "" : String(model.value)),
 	set: (value: string) => (model.value = value),
 });
 const checked = computed({
@@ -83,6 +55,16 @@ const locked = computed(() => props.disabled || props.field.readOnly);
 		:label="field.label"
 		:aria-label="field.label"
 		:disabled="locked"
+	/>
+	<AppLinkField
+		v-else-if="field.type === 'link' && field.link"
+		v-model="link"
+		:doctype="field.link"
+		:pick="field.pick"
+		:label="label"
+		:aria-label="field.label"
+		:disabled="locked"
+		:required="field.required"
 	/>
 	<FormControl
 		v-else-if="field.type === 'select' || field.type === 'link'"

@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { Button, Dropdown } from "frappe-ui";
-import { computed, onMounted, ref } from "vue";
+import { Button } from "frappe-ui";
+import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 import { ApiError } from "../../api/client";
 import { can } from "../access/access";
 import { makeFrom, type DocumentRow } from "../documents/documents.api";
-import { masterOptions } from "../masters/masters.api";
+import AppLinkField from "../../components/ui/AppLinkField.vue";
+import type { MasterOption } from "../masters/masters.api";
 
 // A submitted timesheet's Create Sales Invoice: choose the service item that bills its hours (the customer is the
 // project's).
@@ -13,7 +14,10 @@ const props = defineProps<{ doc: DocumentRow; dirty: boolean }>();
 const emit = defineEmits<{ changed: [doc: DocumentRow]; error: [message: string] }>();
 const router = useRouter();
 const busy = ref(false);
-const services = ref<{ id: string; name: string }[]>([]);
+const choosing = ref(false);
+const itemId = ref("");
+// Service items: enabled and not kept in stock.
+const service = (item: MasterOption) => !item.disabled && item.isStockItem === false;
 
 const payload = computed(() => props.doc.payload ?? {});
 const show = computed(
@@ -34,24 +38,24 @@ async function bill(itemId: string) {
 		busy.value = false;
 	}
 }
-
-const options = computed(() =>
-	services.value.map((item) => ({ label: item.name, onClick: () => bill(item.id) })),
-);
-
-onMounted(async () => {
-	try {
-		services.value = (await masterOptions("Item")).filter(
-			(item) => !item.disabled && item.isStockItem === false,
-		);
-	} catch {
-		// A convenience; the API still decides.
-	}
-});
 </script>
 
 <template>
-	<Dropdown v-if="show" :options="options">
-		<Button variant="solid" :loading="busy">Create Sales Invoice</Button>
-	</Dropdown>
+	<template v-if="show">
+		<template v-if="choosing">
+			<AppLinkField
+				v-model="itemId"
+				doctype="Item"
+				:pick="service"
+				aria-label="Service Item"
+				placeholder="Service Item"
+				class="w-56"
+			/>
+			<Button variant="subtle" :disabled="busy" @click="choosing = false">Back</Button>
+			<Button variant="solid" :loading="busy" :disabled="!itemId" @click="bill(itemId)"
+				>Create Sales Invoice</Button
+			>
+		</template>
+		<Button v-else variant="solid" @click="choosing = true">Create Sales Invoice</Button>
+	</template>
 </template>

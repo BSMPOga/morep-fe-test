@@ -5,7 +5,6 @@ import MasterField from "../../pages/masters/MasterField.vue";
 import { clearSession, setSession } from "../../session";
 import { grants } from "../access/access";
 import type { DocumentRow } from "../documents/documents.api";
-import { clearMasterOptions } from "../masters/masters.api";
 import TransactionActions from "../transactions/TransactionActions.vue";
 import TransactionForm from "../transactions/TransactionForm.vue";
 import { TRANSACTION_FORMS } from "../transactions/forms";
@@ -19,7 +18,6 @@ const json = (body: unknown) =>
 
 beforeEach(() => {
 	setSession({ accessToken: "tok", refreshToken: "ref" });
-	clearMasterOptions();
 	vi.stubGlobal(
 		"fetch",
 		vi.fn(async () => json([])),

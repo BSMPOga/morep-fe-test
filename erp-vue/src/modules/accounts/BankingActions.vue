@@ -6,7 +6,8 @@ import { ApiError, apiRequest } from "../../api/client";
 import { can } from "../access/access";
 import { documentAction, makeFrom, type DocumentRow } from "../documents/documents.api";
 import { doctypeFor } from "../documents/doctypes";
-import { masterOptions, type MasterOption } from "../masters/masters.api";
+import AppLinkField from "../../components/ui/AppLinkField.vue";
+import type { MasterOption } from "../masters/masters.api";
 
 // A bank transaction's reconciliation: find the vouchers that could match it and match them, unmatch one, or make
 // the payment or journal entry it needs (with the party, or the account on the other side).
@@ -25,7 +26,6 @@ const router = useRouter();
 const busy = ref(false);
 const matches = ref<Match[] | null>(null);
 const mode = ref<"" | "payment" | "journal">("");
-const options = ref<MasterOption[]>([]);
 const chosen = ref("");
 
 const payload = computed(() => props.doc.payload ?? {});
@@ -68,19 +68,12 @@ const match = (row: Match) =>
 		vouchers: [{ paymentDocument: row.paymentDocument, paymentEntryId: row.paymentEntryId }],
 	});
 
-async function start(kind: "payment" | "journal") {
+function start(kind: "payment" | "journal") {
 	mode.value = kind;
 	chosen.value = "";
-	try {
-		options.value =
-			kind === "payment"
-				? await masterOptions(deposit.value ? "Customer" : "Supplier")
-				: (await masterOptions("Account")).filter((option) => !option.isGroup && !option.disabled);
-	} catch {
-		options.value = [];
-	}
 }
-
+// Payments go to a customer (deposit) or supplier; journals to any ledger account.
+const ledger = (option: MasterOption) => !option.isGroup && !option.disabled;
 const create = () =>
 	run(async () => {
 		const target = mode.value === "payment" ? "Payment Entry" : "Journal Entry";
@@ -91,23 +84,19 @@ const create = () =>
 		const made = await makeFrom(target, props.doc.doctype, props.doc.name, body);
 		await router.push(`${doctypeFor(target)!.path}/${encodeURIComponent(made.name)}`);
 	});
-
-const inputClass = "h-7 rounded border border-outline-gray-2 bg-surface-base px-2 text-base text-ink-gray-8";
 </script>
 
 <template>
 	<template v-if="open && writable">
 		<template v-if="mode">
-			<select
+			<AppLinkField
 				v-model="chosen"
+				:doctype="mode === 'payment' ? (deposit ? 'Customer' : 'Supplier') : 'Account'"
+				:pick="mode === 'payment' ? undefined : ledger"
 				:aria-label="mode === 'payment' ? 'Party' : 'Contra Account'"
-				:class="inputClass"
-			>
-				<option value="" disabled>
-					{{ mode === "payment" ? (deposit ? "Customer" : "Supplier") : "Account" }}
-				</option>
-				<option v-for="option in options" :key="option.id" :value="option.id">{{ option.name }}</option>
-			</select>
+				:placeholder="mode === 'payment' ? (deposit ? 'Customer' : 'Supplier') : 'Account'"
+				class="w-56"
+			/>
 			<Button variant="subtle" :disabled="busy" @click="mode = ''">Back</Button>
 			<Button variant="solid" :loading="busy" :disabled="!chosen" @click="create"
 				>Create {{ mode === "payment" ? "Payment Entry" : "Journal Entry" }}</Button

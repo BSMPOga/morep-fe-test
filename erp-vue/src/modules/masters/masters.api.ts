@@ -1,5 +1,5 @@
 import type { MasterDoctype } from "../../shared";
-import { apiRequest } from "../../api/client";
+import { apiRequest, listParams } from "../../api/client";
 import type { LinkDoctype } from "./definitions";
 
 export type MasterRow = Record<string, unknown> & { id: string; name: string; createdAt?: string };
@@ -28,28 +28,13 @@ export interface MasterOption {
 const path = (doctype: MasterDoctype, id?: string) =>
 	`/masters/${encodeURIComponent(doctype)}${id === undefined ? "" : `/${encodeURIComponent(id)}`}`;
 
-// Link options are cached per doctype for the session, and dropped when that doctype changes.
-const optionCache = new Map<LinkDoctype, Promise<MasterOption[]>>();
-
-// Links that are not masters have options of their own.
+// Links that are not masters search through routes of their own. Document links search the list's page route.
 const OPTION_PATHS: Partial<Record<LinkDoctype, string>> = {
 	Asset: "/assets/options",
 	User: "/users/options",
 	Role: "/roles/options",
-	"Purchase Invoice": "/documents/Purchase%20Invoice?limit=2500",
-	"Purchase Receipt": "/documents/Purchase%20Receipt?limit=2500",
-	BOM: "/documents/BOM?limit=2500",
-	"Work Order": "/documents/Work%20Order?limit=2500",
-	"Sales Invoice": "/documents/Sales%20Invoice?limit=2500",
-	"Journal Entry": "/documents/Journal%20Entry?limit=2500",
-	"Payment Entry": "/documents/Payment%20Entry?limit=2500",
-	"Delivery Note": "/documents/Delivery%20Note?limit=2500",
-	"Stock Entry": "/documents/Stock%20Entry?limit=2500",
-	"Subcontracting Order": "/documents/Subcontracting%20Order?limit=2500",
 };
-// Documents change state (submitted, sold, paid), so their options are always read fresh.
-const FRESH = new Set<LinkDoctype>([
-	"Asset",
+const DOCUMENT_LINKS = new Set<LinkDoctype>([
 	"Purchase Invoice",
 	"Purchase Receipt",
 	"BOM",
@@ -69,37 +54,64 @@ const asOption = (row: MasterOption & { docstatus?: number }): MasterOption =>
 		? row
 		: { id: row.id, name: row.name, docstatus: row.docstatus, disabled: row.docstatus !== 1 };
 
-export const listMasters = (doctype: MasterDoctype) => apiRequest<MasterRow[]>(path(doctype), { auth: true });
 export const getMaster = (doctype: MasterDoctype, id: string) =>
 	apiRequest<MasterRow>(path(doctype, id), { auth: true });
 
-export function masterOptions(doctype: LinkDoctype): Promise<MasterOption[]> {
-	let cached = optionCache.get(doctype);
-	if (!cached) {
-		const url = OPTION_PATHS[doctype] ?? `${path(doctype as MasterDoctype)}/options`;
-		cached = apiRequest<(MasterOption & { docstatus?: number })[]>(url, { auth: true }).then((rows) =>
-			rows.map(asOption),
+// One page of a master list (or one tree level), filtered and sorted by the server.
+export const pageMasters = (
+	doctype: MasterDoctype,
+	query: {
+		offset?: number;
+		limit?: number;
+		order?: string;
+		parent?: string;
+		filters?: Record<string, string>;
+	},
+) =>
+	apiRequest<{ rows: MasterRow[]; total: number }>(`${path(doctype)}/page?${listParams(query)}`, {
+		auth: true,
+	});
+
+export interface OptionSearch {
+	q?: string;
+	offset?: number;
+	limit?: number;
+	ids?: string[];
+}
+
+// A picker's search: rows whose name contains `q`, a page at a time; or, with `ids`, those rows (a saved value's
+// name). Read fresh each time, so a renamed, disabled or submitted row shows as it is now.
+export async function searchOptions(doctype: LinkDoctype, search: OptionSearch): Promise<MasterOption[]> {
+	const params = new URLSearchParams();
+	if (search.ids) params.set("ids", search.ids.join(","));
+	else if (search.q?.trim()) params.set(DOCUMENT_LINKS.has(doctype) ? "name" : "q", search.q.trim());
+	params.set("offset", String(search.offset ?? 0));
+	params.set("limit", String(search.limit ?? search.ids?.length ?? 50));
+	if (DOCUMENT_LINKS.has(doctype)) {
+		const page = await apiRequest<{ rows: (MasterOption & { docstatus: number })[] }>(
+			`/documents/${encodeURIComponent(doctype)}/page?${params}`,
+			{ auth: true },
 		);
-		cached.catch(() => optionCache.delete(doctype));
-		if (!FRESH.has(doctype)) optionCache.set(doctype, cached);
+		return page.rows.map(asOption);
 	}
-	return cached;
+	const url = OPTION_PATHS[doctype] ?? `${path(doctype as MasterDoctype)}/options`;
+	return (await apiRequest<MasterOption[]>(`${url}?${params}`, { auth: true })).map(asOption);
 }
 
-export async function createMaster(doctype: MasterDoctype, body: Record<string, unknown>) {
-	optionCache.delete(doctype);
-	return apiRequest<MasterRow>(path(doctype), { auth: true, body });
+// Given rows by id, for showing saved links by name or reading their flags. Asks in chunks the server accepts.
+export async function optionsByIds(doctype: LinkDoctype, ids: string[]): Promise<MasterOption[]> {
+	const unique = [...new Set(ids.filter(Boolean))];
+	const chunks = Array.from({ length: Math.ceil(unique.length / 200) }, (_, i) =>
+		unique.slice(i * 200, i * 200 + 200),
+	);
+	return (await Promise.all(chunks.map((chunk) => searchOptions(doctype, { ids: chunk })))).flat();
 }
 
-// A rename changes the name every link shows, so all cached options are dropped.
-export async function updateMaster(doctype: MasterDoctype, id: string, body: Record<string, unknown>) {
-	optionCache.clear();
-	return apiRequest<MasterRow>(path(doctype, id), { auth: true, method: "PUT", body });
-}
+export const createMaster = (doctype: MasterDoctype, body: Record<string, unknown>) =>
+	apiRequest<MasterRow>(path(doctype), { auth: true, body });
 
-export async function deleteMaster(doctype: MasterDoctype, id: string) {
-	optionCache.delete(doctype);
-	await apiRequest<void>(path(doctype, id), { auth: true, method: "DELETE" });
-}
+export const updateMaster = (doctype: MasterDoctype, id: string, body: Record<string, unknown>) =>
+	apiRequest<MasterRow>(path(doctype, id), { auth: true, method: "PUT", body });
 
-export const clearMasterOptions = () => optionCache.clear();
+export const deleteMaster = (doctype: MasterDoctype, id: string) =>
+	apiRequest<void>(path(doctype, id), { auth: true, method: "DELETE" });

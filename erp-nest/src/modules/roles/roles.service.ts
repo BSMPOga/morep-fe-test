@@ -1,7 +1,7 @@
-import { BusinessRuleException } from "../../common/errors";
+import { BusinessRuleException, ValidationException } from "../../common/errors";
 import { Injectable, NotFoundException } from "@nestjs/common";
-import type { PermissionGrant } from "../../shared";
-import { DataSource, EntityManager } from "typeorm";
+import { likePattern, type ListPageQuery, type OptionsQuery, type PermissionGrant } from "../../shared";
+import { DataSource, EntityManager, ILike, In } from "typeorm";
 import { DEFAULT_ROLES, SYSTEM_MANAGER } from "./default-roles";
 import { Role } from "./entities/role.entity";
 import { RolePermission } from "./entities/role-permission.entity";
@@ -69,7 +69,58 @@ export class RolesService {
 		const roles = await this.dataSource
 			.getRepository(Role)
 			.find({ where: { companyId }, order: { name: "ASC" } });
-		const permissions = await this.dataSource.getRepository(RolePermission).find({ where: { companyId } });
+		return this.views(companyId, roles);
+	}
+
+	// One page of the list screen. Filters: name matches part of the text; type is System or Custom.
+	async page(companyId: string, query: ListPageQuery): Promise<{ rows: RoleView[]; total: number }> {
+		const { name, type, ...rest } = query.filters;
+		const unknown = Object.keys(rest)[0];
+		if (unknown)
+			throw new ValidationException([{ field: unknown, message: "Roles cannot be filtered by this field" }]);
+		if (type && type !== "System" && type !== "Custom") {
+			throw new ValidationException([{ field: "type", message: "Choose System or Custom" }]);
+		}
+		const direction = query.order === "oldest" ? "ASC" : "DESC";
+		const [roles, total] = await this.dataSource.getRepository(Role).findAndCount({
+			where: {
+				companyId,
+				...(name ? { name: ILike(likePattern(name)) } : {}),
+				...(type ? { isSystem: type === "System" } : {}),
+			},
+			order: query.order === "name" ? { name: "ASC", id: "ASC" } : { createdAt: direction, id: direction },
+			skip: query.offset,
+			take: query.limit,
+		});
+		return { rows: await this.views(companyId, roles), total };
+	}
+
+	async find(companyId: string, id: string): Promise<RoleView> {
+		const role = await this.dataSource.getRepository(Role).findOneBy({ companyId, id });
+		if (!role) throw new NotFoundException("Role not found");
+		return (await this.views(companyId, [role]))[0];
+	}
+
+	// A role picker's search, by name.
+	async options(companyId: string, query: OptionsQuery): Promise<{ id: string; name: string }[]> {
+		return this.dataSource.getRepository(Role).find({
+			select: { id: true, name: true },
+			where: {
+				companyId,
+				...(query.ids ? { id: In(query.ids) } : query.q ? { name: ILike(likePattern(query.q)) } : {}),
+			},
+			order: { name: "ASC", id: "ASC" },
+			skip: query.offset,
+			take: query.limit,
+		});
+	}
+
+	// Each role with its grants. Reads only the given roles' permissions.
+	private async views(companyId: string, roles: Role[]): Promise<RoleView[]> {
+		const ids = roles.map((role) => role.id);
+		const permissions = ids.length
+			? await this.dataSource.getRepository(RolePermission).find({ where: { companyId, roleId: In(ids) } })
+			: [];
 		return roles.map((role) => ({
 			id: role.id,
 			name: role.name,

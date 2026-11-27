@@ -9,31 +9,23 @@ import {
 	ParseUUIDPipe,
 	Post,
 	Put,
+	Query,
 	UseGuards,
 } from "@nestjs/common";
-import { MASTER_DOCTYPES, type Action, type MasterDoctype } from "../../shared";
+import {
+	listPageQuerySchema,
+	MASTER_DOCTYPES,
+	optionsQuerySchema,
+	type Action,
+	type ListPageQuery,
+	type MasterDoctype,
+	type OptionsQuery,
+} from "../../shared";
+import { ZodPipe } from "../../pipes/zod-validation.pipe";
 import { ClsService } from "nestjs-cls";
 import { AuthGuard } from "../../common/auth.guard";
 import { PermissionsService } from "../roles/permissions.service";
 import { isMasterDoctype, MastersService } from "./masters.service";
-
-// Fields a link picker may need besides the id and name, for filtering (groups, disabled rows, account types).
-const OPTION_FIELDS = [
-	"isGroup",
-	"disabled",
-	"enabled",
-	"rootType",
-	"accountType",
-	"buying",
-	"selling",
-	"stockUomId",
-	"isFixedAsset",
-	"isStockItem",
-	"hasBatchNo",
-	"hasSerialNo",
-	"itemId",
-	"expiryDate",
-];
 
 // Every setup master under one route shape. The permission is the doctype's module: an Item needs stock, a Customer
 // selling, an Account accounts. A row of another company is a 404.
@@ -49,13 +41,20 @@ export class MastersController {
 	// Ids and names for link pickers. Any signed-in user may list them, like ERPNext's link search, since forms in one
 	// module link to masters of another (an Item links to an Item Tax Template).
 	@Get(":doctype/options")
-	async options(@Param("doctype") doctype: string) {
-		const rows = await this.masters.list(this.companyId(), this.doctype(doctype));
-		return rows.map((row) =>
-			Object.fromEntries(
-				Object.entries(row).filter(([key]) => key === "id" || key === "name" || OPTION_FIELDS.includes(key)),
-			),
-		);
+	async options(
+		@Param("doctype") doctype: string,
+		@Query(new ZodPipe(optionsQuerySchema)) query: OptionsQuery,
+	) {
+		return this.masters.options(this.companyId(), this.doctype(doctype), query);
+	}
+
+	// The list screen's route: one page (or one tree level), filtered and sorted in the database.
+	@Get(":doctype/page")
+	async page(
+		@Param("doctype") doctype: string,
+		@Query(new ZodPipe(listPageQuerySchema)) query: ListPageQuery,
+	) {
+		return this.masters.page(this.companyId(), await this.authorize(doctype, "read"), query);
 	}
 
 	@Get(":doctype")

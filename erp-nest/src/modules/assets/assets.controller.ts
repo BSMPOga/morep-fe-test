@@ -1,4 +1,6 @@
-import { Body, Controller, Get, HttpCode, Post, UseGuards } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, Post, Query, UseGuards } from "@nestjs/common";
+import { optionsQuerySchema, type OptionsQuery } from "../../shared";
+import { ZodPipe } from "../../pipes/zod-validation.pipe";
 import { ClsService } from "nestjs-cls";
 import { AuthGuard } from "../../common/auth.guard";
 import { PermissionsService } from "../roles/permissions.service";
@@ -19,8 +21,8 @@ export class AssetsController {
 
 	// Any signed-in user, like the masters' link options (a sales invoice row links to an asset).
 	@Get("options")
-	options() {
-		return this.documents.options(this.companyId());
+	options(@Query(new ZodPipe(optionsQuerySchema)) query: OptionsQuery) {
+		return this.documents.options(this.companyId(), query);
 	}
 
 	// What the hourly run does, now: depreciation due on or before the date (today when none) is posted.

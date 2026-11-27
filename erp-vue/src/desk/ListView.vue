@@ -1,13 +1,19 @@
 <script setup lang="ts" generic="Row extends Record<string, unknown>">
 import { Button, Checkbox, FormControl } from "frappe-ui";
-import { computed, reactive, ref } from "vue";
+import { computed, onBeforeUnmount, reactive, ref, watch } from "vue";
 import DeskHeader from "./DeskHeader.vue";
 import EmptyState from "./EmptyState.vue";
 import { timeAgo } from "./timeAgo";
 
 // The desk list: a filter bar, a sortable list with a bold title column, row meta, page sizes and Load More.
-// Filtering, sorting and paging run on the rows given. The page passes everything it loaded.
-// ponytail: client-side paging. Move filters and paging to the API when a list grows past a few thousand rows.
+// Without `total`, filtering, sorting and paging run on the rows given (small lists the page loads in full).
+// With `total`, the server does them: the list emits `query` when the filters, order or page size change (and once
+// at the start), the page loads the first page into `rows`, and Load More emits `more` for the next one.
+export interface ListQuery {
+	filters: Record<string, string>;
+	newestFirst: boolean;
+	pageSize: number;
+}
 export interface Column {
 	key: string;
 	label: string;
@@ -30,19 +36,43 @@ const props = defineProps<{
 	canCreate?: boolean;
 	emptyIcon: string;
 	emptyDescription: string;
+	// Every match on the server. Set it for a server-paged list.
+	total?: number;
 }>();
 
-const emit = defineEmits<{ create: []; refresh: []; open: [row: Row] }>();
+const emit = defineEmits<{
+	create: [];
+	refresh: [];
+	open: [row: Row];
+	query: [query: ListQuery];
+	more: [];
+}>();
 
-const PAGE_SIZES = [20, 100, 500, 2500];
+const PAGE_SIZES = [20, 100, 500];
 const values = reactive<Record<string, string>>({});
 const newestFirst = ref(true);
 const pageSize = ref(20);
 const shown = ref(20);
 const selected = ref<Set<unknown>>(new Set());
+const serverPaged = computed(() => props.total !== undefined);
+
+// Typing waits a moment so each keystroke is not a request.
+let timer: ReturnType<typeof setTimeout> | undefined;
+watch(
+	() => ({ filters: { ...values }, newestFirst: newestFirst.value, pageSize: pageSize.value }),
+	(query, previous) => {
+		if (!serverPaged.value) return;
+		clearTimeout(timer);
+		const typed = previous && JSON.stringify(query.filters) !== JSON.stringify(previous.filters);
+		timer = setTimeout(() => emit("query", query), typed ? 300 : 0);
+	},
+	{ immediate: true, deep: true },
+);
+onBeforeUnmount(() => clearTimeout(timer));
 
 const activeFilters = computed(() => Object.values(values).filter((value) => value?.trim()).length);
 const filtered = computed(() => {
+	if (serverPaged.value) return props.rows;
 	const list = props.rows.filter((row) =>
 		(props.filters ?? []).every((filter) => {
 			const wanted = values[filter.key]?.trim().toLowerCase();
@@ -54,7 +84,14 @@ const filtered = computed(() => {
 	const created = (row: Row) => new Date(String(row.createdAt ?? 0)).getTime();
 	return [...list].sort((a, b) => (newestFirst.value ? created(b) - created(a) : created(a) - created(b)));
 });
-const visible = computed(() => filtered.value.slice(0, shown.value));
+const visible = computed(() => (serverPaged.value ? props.rows : filtered.value.slice(0, shown.value)));
+const count = computed(() => props.total ?? filtered.value.length);
+const hasMore = computed(() => visible.value.length < count.value);
+
+function loadMore() {
+	if (serverPaged.value) emit("more");
+	else shown.value += pageSize.value;
+}
 const allSelected = computed(
 	() => visible.value.length > 0 && visible.value.every((row) => selected.value.has(row[props.rowKey])),
 );
@@ -167,7 +204,7 @@ const gridColumns = computed(() => `2rem repeat(${props.columns.length}, minmax(
 				<span v-for="column in columns" :key="column.key" role="columnheader" class="truncate">{{
 					column.label
 				}}</span>
-				<span class="text-end text-sm">{{ visible.length }} of {{ filtered.length }}</span>
+				<span class="text-end text-sm">{{ visible.length }} of {{ count }}</span>
 			</div>
 			<div
 				v-for="row in visible"
@@ -217,7 +254,7 @@ const gridColumns = computed(() => `2rem repeat(${props.columns.length}, minmax(
 					{{ size }}
 				</button>
 			</div>
-			<Button v-if="shown < filtered.length" variant="subtle" @click="shown += pageSize">Load More</Button>
+			<Button v-if="hasMore" variant="subtle" :loading="loading" @click="loadMore">Load More</Button>
 		</div>
 	</div>
 </template>

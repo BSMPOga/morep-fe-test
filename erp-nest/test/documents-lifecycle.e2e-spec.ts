@@ -245,6 +245,39 @@ describe("document list over HTTP (e2e)", () => {
 		expect(fromB.body).toHaveLength(1);
 	});
 
+	it("pages a doctype in the database, with filters, order and the count of every match", async () => {
+		const a = await api.admin();
+		const b = await api.admin();
+		for (let i = 0; i < 3; i++) {
+			await api.http().post("/documents/Journal Entry").set(auth(a.token)).expect(200);
+		}
+		await api.http().post("/documents/Journal Entry").set(auth(b.token)).expect(200);
+		const page = async (token: string, query: Record<string, string | number>, status = 200) =>
+			(await api.http().get("/documents/Journal Entry/page").query(query).set(auth(token)).expect(status))
+				.body as { rows: { name: string }[]; total: number };
+
+		const first = await page(a.token, { limit: 2 });
+		const second = await page(a.token, { limit: 2, offset: 2 });
+		expect(first.total).toBe(3);
+		expect(first.rows).toHaveLength(2);
+		expect(second.rows).toHaveLength(1);
+		const names = [...first.rows, ...second.rows].map((row) => row.name);
+		expect(new Set(names).size).toBe(3);
+		expect(names[0] > names[1]).toBe(true);
+
+		const oldest = await page(a.token, { order: "oldest" });
+		expect(oldest.rows.map((row) => row.name)).toEqual([...names].reverse());
+
+		const one = await page(a.token, { name: names[1].slice(-3) });
+		expect(one.rows.map((row) => row.name)).toEqual([names[1]]);
+		expect(one.total).toBe(1);
+		expect((await page(a.token, { name: "%" })).total).toBe(0);
+		expect((await page(a.token, { docstatus: 1 })).total).toBe(0);
+		expect((await page(a.token, { docstatus: 0 })).total).toBe(3);
+		expect((await page(b.token, {})).total).toBe(1);
+		await page(a.token, { limit: 501 }, 422);
+	});
+
 	it("needs read on the doctype's module", async () => {
 		const admin = await api.admin();
 		const stockUser = await api.invite(admin.token, [admin.roleId("Stock User")]);

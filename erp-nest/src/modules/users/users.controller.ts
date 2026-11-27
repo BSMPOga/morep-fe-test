@@ -1,10 +1,25 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Post, Put, UseGuards, HttpCode } from "@nestjs/common";
+import {
+	Body,
+	Controller,
+	Get,
+	Param,
+	ParseUUIDPipe,
+	Post,
+	Put,
+	Query,
+	UseGuards,
+	HttpCode,
+} from "@nestjs/common";
 import { ClsService } from "nestjs-cls";
 import {
 	inviteUserSchema,
+	listPageQuerySchema,
+	optionsQuerySchema,
 	setUserRolesSchema,
 	updateUserSchema,
 	type InviteUserInput,
+	type ListPageQuery,
+	type OptionsQuery,
 	type SetUserRolesInput,
 	type UpdateUserInput,
 } from "../../shared";
@@ -34,15 +49,27 @@ export class UsersController {
 	// Ids and names for user pickers (a maintenance team's members). Any signed-in user, like master link options.
 	@Get("options")
 	@UseGuards(AuthGuard)
-	async options() {
-		const users = await this.users.list(this.cls.get<string>("companyId"));
-		return users.map((user) => ({ id: user.id, name: user.fullName }));
+	options(@Query(new ZodPipe(optionsQuerySchema)) query: OptionsQuery) {
+		return this.users.options(this.cls.get<string>("companyId"), query);
 	}
 
 	@Get()
 	@RequirePermission("core", "read")
 	list() {
 		return this.users.list(this.cls.get<string>("companyId"));
+	}
+
+	// The list screen's route: one page, filtered and sorted in the database.
+	@Get("page")
+	@RequirePermission("core", "read")
+	page(@Query(new ZodPipe(listPageQuerySchema)) query: ListPageQuery) {
+		return this.users.page(this.cls.get<string>("companyId"), query);
+	}
+
+	@Get(":id")
+	@RequirePermission("core", "read")
+	find(@Param("id", ParseUUIDPipe) id: string) {
+		return this.users.find(this.cls.get<string>("companyId"), id);
 	}
 
 	@Post()

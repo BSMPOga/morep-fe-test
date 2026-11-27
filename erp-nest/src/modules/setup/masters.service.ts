@@ -1,8 +1,15 @@
-import { BusinessRuleException, validationError } from "../../common/errors";
+import { BusinessRuleException, validationError, ValidationException } from "../../common/errors";
 import { Injectable, NotFoundException } from "@nestjs/common";
-import { MASTER_DOCTYPES, masterSchemas, type MasterDoctype } from "../../shared";
+import {
+	likePattern,
+	MASTER_DOCTYPES,
+	masterSchemas,
+	type ListPageQuery,
+	type MasterDoctype,
+	type OptionsQuery,
+} from "../../shared";
 import Decimal from "decimal.js";
-import { DataSource, EntityManager, EntityTarget, In, Not, QueryFailedError } from "typeorm";
+import { DataSource, EntityManager, EntityTarget, ILike, In, Not, QueryFailedError } from "typeorm";
 import { Company } from "../company/entities/company.entity";
 import { NamingSeriesService } from "../naming-series/naming-series.service";
 import { AuditService } from "../platform/audit.service";
@@ -13,6 +20,24 @@ import { MASTER_RULES, MasterRule } from "./master-rules";
 type Row = Record<string, any>;
 
 export const isMasterDoctype = (doctype: string): doctype is MasterDoctype => doctype in MASTER_DOCTYPES;
+
+// Fields a link picker may need besides the id and name, for filtering (groups, disabled rows, account types).
+const OPTION_FIELDS = [
+	"isGroup",
+	"disabled",
+	"enabled",
+	"rootType",
+	"accountType",
+	"buying",
+	"selling",
+	"stockUomId",
+	"isFixedAsset",
+	"isStockItem",
+	"hasBatchNo",
+	"hasSerialNo",
+	"itemId",
+	"expiryDate",
+];
 
 // Tables that link to masters but are not masters, by how a delete message names them.
 const OTHER_TABLES: Record<string, string> = {
@@ -47,6 +72,76 @@ export class MastersService {
 		const named = await this.withNames(this.dataSource.manager, doctype, rows);
 		await rule.computed?.(this.dataSource.manager, named);
 		return named;
+	}
+
+	// One page of the list screen or of one tree level, filtered and sorted in the database, with the count of every
+	// match. A filter on a link (itemGroup for itemGroupId) matches the linked row's name.
+	async page(
+		companyId: string,
+		doctype: MasterDoctype,
+		query: ListPageQuery,
+	): Promise<{ rows: Row[]; total: number }> {
+		const rule = MASTER_RULES[doctype];
+		const meta = this.dataSource.getMetadata(rule.entity);
+		const links: Record<string, MasterDoctype> = {
+			...rule.links,
+			...(rule.parentField ? { [rule.parentField]: doctype } : {}),
+		};
+		const qb = this.dataSource
+			.getRepository(rule.entity)
+			.createQueryBuilder("row")
+			.where("row.companyId = :companyId", { companyId });
+		const refuse = (field: string, message: string) => new ValidationException([{ field, message }]);
+		Object.entries(query.filters).forEach(([key, value], i) => {
+			if (!value) return;
+			const param = `filter${i}`;
+			const link = links[`${key}Id`];
+			const column = meta.findColumnWithPropertyName(key);
+			if (link) {
+				const table = this.dataSource.getMetadata(MASTER_RULES[link].entity).tableName;
+				qb.andWhere(`row.${key}Id IN (SELECT id FROM "${table}" WHERE name ILIKE :${param})`, {
+					[param]: likePattern(value),
+				});
+			} else if (column && (column.type === Boolean || column.type === "boolean")) {
+				if (value !== "Yes" && value !== "No") throw refuse(key, "Choose Yes or No");
+				qb.andWhere(`row.${key} = :${param}`, { [param]: value === "Yes" });
+			} else if (column) {
+				qb.andWhere(`CAST(row.${key} AS text) ILIKE :${param}`, { [param]: likePattern(value) });
+			} else {
+				throw refuse(key, "This list cannot be filtered by this field");
+			}
+		});
+		if (query.parent) {
+			if (!rule.parentField) throw refuse("parent", `${doctype} is not a tree`);
+			if (query.parent === "root") qb.andWhere(`row.${rule.parentField} IS NULL`);
+			else qb.andWhere(`row.${rule.parentField} = :parent`, { parent: query.parent });
+		}
+		if (query.order === "name") qb.orderBy("row.name", "ASC").addOrderBy("row.id", "ASC");
+		else {
+			const direction = query.order === "oldest" ? "ASC" : "DESC";
+			qb.orderBy("row.createdAt", direction).addOrderBy("row.id", direction);
+		}
+		const [rows, total] = await qb.skip(query.offset).take(query.limit).getManyAndCount();
+		const named = await this.withNames(this.dataSource.manager, doctype, rows);
+		await rule.computed?.(this.dataSource.manager, named);
+		return { rows: named, total };
+	}
+
+	// A link picker's search: ids, names and the fields pickers filter by, read straight from the table.
+	async options(companyId: string, doctype: MasterDoctype, query: OptionsQuery): Promise<Row[]> {
+		const rule = MASTER_RULES[doctype];
+		const meta = this.dataSource.getMetadata(rule.entity);
+		const fields = ["id", "name", ...OPTION_FIELDS].filter((field) => meta.findColumnWithPropertyName(field));
+		return this.dataSource.getRepository(rule.entity).find({
+			select: Object.fromEntries(fields.map((field) => [field, true])),
+			where: {
+				companyId,
+				...(query.ids ? { id: In(query.ids) } : query.q ? { name: ILike(likePattern(query.q)) } : {}),
+			},
+			order: { name: "ASC", id: "ASC" },
+			skip: query.offset,
+			take: query.limit,
+		});
 	}
 
 	// One row with its child tables and link names.

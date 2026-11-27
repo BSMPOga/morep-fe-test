@@ -1,7 +1,13 @@
-import { BusinessRuleException } from "../../common/errors";
+import { BusinessRuleException, ValidationException } from "../../common/errors";
 import { Injectable, NotFoundException } from "@nestjs/common";
-import type { InviteUserInput, UpdateUserInput } from "../../shared";
-import { DataSource } from "typeorm";
+import {
+	likePattern,
+	type InviteUserInput,
+	type ListPageQuery,
+	type OptionsQuery,
+	type UpdateUserInput,
+} from "../../shared";
+import { DataSource, In } from "typeorm";
 import { hashPassword } from "../../core/password";
 import { AuthService } from "../auth/auth.service";
 import { Company } from "../company/entities/company.entity";
@@ -34,7 +40,76 @@ export class UsersService {
 		const users = await this.dataSource
 			.getRepository(User)
 			.find({ where: { companyId }, order: { email: "ASC" } });
-		const links = await this.dataSource.getRepository(UserRole).find({ where: { companyId } });
+		return this.views(companyId, users);
+	}
+
+	// One page of the list screen. Filters: fullName and email match part of the text; status is Active or Awaiting
+	// verification.
+	async page(companyId: string, query: ListPageQuery): Promise<{ rows: UserView[]; total: number }> {
+		const qb = this.dataSource
+			.getRepository(User)
+			.createQueryBuilder("user")
+			.where("user.companyId = :companyId", { companyId });
+		const { fullName, email, status, ...rest } = query.filters;
+		const unknown = Object.keys(rest)[0];
+		if (unknown)
+			throw new ValidationException([{ field: unknown, message: "Users cannot be filtered by this field" }]);
+		// The same text displayName shows: first and last name, or the email when both are blank.
+		if (fullName) {
+			qb.andWhere(
+				`COALESCE(NULLIF(CONCAT_WS(' ', NULLIF(user.firstName, ''), NULLIF(user.lastName, '')), ''), user.email) ILIKE :fullName`,
+				{ fullName: likePattern(fullName) },
+			);
+		}
+		if (email) qb.andWhere("user.email ILIKE :email", { email: likePattern(email) });
+		if (status === "Active") qb.andWhere("user.emailVerifiedAt IS NOT NULL");
+		else if (status === "Awaiting verification") qb.andWhere("user.emailVerifiedAt IS NULL");
+		else if (status)
+			throw new ValidationException([{ field: "status", message: "Choose Active or Awaiting verification" }]);
+		if (query.order === "name") qb.orderBy("user.email", "ASC").addOrderBy("user.id", "ASC");
+		else {
+			const direction = query.order === "oldest" ? "ASC" : "DESC";
+			qb.orderBy("user.createdAt", direction).addOrderBy("user.id", direction);
+		}
+		const [users, total] = await qb.skip(query.offset).take(query.limit).getManyAndCount();
+		return { rows: await this.views(companyId, users), total };
+	}
+
+	async find(companyId: string, id: string): Promise<UserView> {
+		const user = await this.dataSource.getRepository(User).findOneBy({ companyId, id });
+		if (!user) throw new NotFoundException("User not found");
+		return (await this.views(companyId, [user]))[0];
+	}
+
+	// A user picker's search, by name or email.
+	async options(companyId: string, query: OptionsQuery): Promise<{ id: string; name: string }[]> {
+		const qb = this.dataSource
+			.getRepository(User)
+			.createQueryBuilder("user")
+			.where("user.companyId = :companyId", { companyId });
+		if (query.ids) qb.andWhere("user.id IN (:...ids)", { ids: query.ids });
+		else if (query.q) {
+			qb.andWhere("(CONCAT_WS(' ', user.firstName, user.lastName) ILIKE :q OR user.email ILIKE :q)", {
+				q: likePattern(query.q),
+			});
+		}
+		const users = await qb
+			.orderBy("user.firstName", "ASC")
+			.addOrderBy("user.lastName", "ASC")
+			.addOrderBy("user.email", "ASC")
+			.addOrderBy("user.id", "ASC")
+			.skip(query.offset)
+			.take(query.limit)
+			.getMany();
+		return users.map((user) => ({ id: user.id, name: displayName(user) }));
+	}
+
+	// Each user with their roles. Reads only the given users' role links.
+	private async views(companyId: string, users: User[]): Promise<UserView[]> {
+		const ids = users.map((user) => user.id);
+		const links = ids.length
+			? await this.dataSource.getRepository(UserRole).find({ where: { companyId, userId: In(ids) } })
+			: [];
 		const roles = await this.dataSource.getRepository(Role).find({ where: { companyId } });
 		const roleById = new Map(roles.map((role) => [role.id, role]));
 		return users.map((user) => ({

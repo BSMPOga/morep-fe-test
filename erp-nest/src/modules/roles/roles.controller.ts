@@ -1,9 +1,24 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Post, Put, UseGuards, HttpCode } from "@nestjs/common";
+import {
+	Body,
+	Controller,
+	Get,
+	Param,
+	ParseUUIDPipe,
+	Post,
+	Put,
+	Query,
+	UseGuards,
+	HttpCode,
+} from "@nestjs/common";
 import { ClsService } from "nestjs-cls";
 import {
 	createRoleSchema,
+	listPageQuerySchema,
+	optionsQuerySchema,
 	setPermissionsSchema,
 	type CreateRoleInput,
+	type ListPageQuery,
+	type OptionsQuery,
 	type SetPermissionsInput,
 } from "../../shared";
 import { AuthGuard } from "../../common/auth.guard";
@@ -22,15 +37,28 @@ export class RolesController {
 
 	// Ids and names for role pickers. Any signed-in user, like master link options.
 	@Get("options")
-	async options() {
-		const roles = await this.roles.list(this.cls.get<string>("companyId"));
-		return roles.map((role) => ({ id: role.id, name: role.name }));
+	options(@Query(new ZodPipe(optionsQuerySchema)) query: OptionsQuery) {
+		return this.roles.options(this.cls.get<string>("companyId"), query);
 	}
 
+	// Every role, for screens that need them all at once (the permissions matrix, a user's role checkboxes).
 	@Get()
 	@RequirePermission("core", "read")
 	list() {
 		return this.roles.list(this.cls.get<string>("companyId"));
+	}
+
+	// The list screen's route: one page, filtered and sorted in the database.
+	@Get("page")
+	@RequirePermission("core", "read")
+	page(@Query(new ZodPipe(listPageQuerySchema)) query: ListPageQuery) {
+		return this.roles.page(this.cls.get<string>("companyId"), query);
+	}
+
+	@Get(":id")
+	@RequirePermission("core", "read")
+	find(@Param("id", ParseUUIDPipe) id: string) {
+		return this.roles.find(this.cls.get<string>("companyId"), id);
 	}
 
 	@Post()

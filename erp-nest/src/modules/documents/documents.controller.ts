@@ -21,6 +21,8 @@ import { DocumentLifecycleService } from "../platform/document-lifecycle.service
 import { Document } from "../platform/entities/document.entity";
 import { DocumentHandlersService, DoctypeSpec, MakeFromOptions } from "./document-handlers.service";
 import { PrintService } from "./print.service";
+import { ZodPipe } from "../../pipes/zod-validation.pipe";
+import { documentPageQuerySchema, type DocumentPageQuery } from "../../shared";
 
 // Every route works on the caller's company only. A document of another company is a 404. Each action needs the
 // matching permission on the doctype's module: read, create (draft or amend), write (edit a draft), submit, cancel.
@@ -49,6 +51,18 @@ export class DocumentsController {
 		const spec = await this.authorize(doctype, "read");
 		const docs = await this.lifecycle.list(this.companyId(), doctype, Number(limit) || 20);
 		return spec.summaries ? spec.summaries(docs) : docs;
+	}
+
+	// The list screen's route: one page, filtered and sorted in the database, with the count of every match.
+	// Document names come from naming series, so no document is called "page".
+	@Get(":doctype/page")
+	async page(
+		@Param("doctype") doctype: string,
+		@Query(new ZodPipe(documentPageQuerySchema)) query: DocumentPageQuery,
+	) {
+		const spec = await this.authorize(doctype, "read");
+		const [docs, total] = await this.lifecycle.page(this.companyId(), doctype, query);
+		return { rows: spec.summaries ? await spec.summaries(docs) : docs, total };
 	}
 
 	@Get(":doctype/:name/pdf")

@@ -1,4 +1,5 @@
-import { apiRequest } from "../../api/client";
+import { apiRequest, listParams } from "../../api/client";
+import type { DocumentPageQuery } from "../../shared";
 
 export interface DocumentRow {
 	id: string;
@@ -37,8 +38,11 @@ export const cancelDocument = (doctype: string, name: string) =>
 export const amendDocument = (doctype: string, name: string) =>
 	apiRequest<DocumentRow>(`${path(doctype, name)}/amend`, { auth: true, method: "POST" });
 
-export const listDocuments = (doctype: string, limit = 2500) =>
-	apiRequest<DocumentRow[]>(`${path(doctype)}?limit=${limit}`, { auth: true });
+// One page of the list screen, filtered and sorted by the server, with the count of every match.
+export const pageDocuments = (doctype: string, query: Partial<DocumentPageQuery>) =>
+	apiRequest<{ rows: DocumentRow[]; total: number }>(`${path(doctype)}/page?${listParams(query)}`, {
+		auth: true,
+	});
 
 // A document action beyond the lifecycle: request-approval, approve, reject, hold, resume, close, reopen; an asset's
 // depreciate, scrap (with a date) and restore.

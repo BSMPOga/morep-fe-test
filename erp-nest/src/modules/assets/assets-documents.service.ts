@@ -6,8 +6,10 @@ import {
 	DepreciationError,
 	fiscalYearOf,
 	lastDayOfMonth,
+	likePattern,
 	type AssetDoctype,
 	type DepreciationMethod,
+	type OptionsQuery,
 	type ScheduleRow,
 } from "../../shared";
 import Decimal from "decimal.js";
@@ -1138,7 +1140,16 @@ export class AssetsDocumentsService {
 	}
 
 	// Link options for asset pickers: submitted assets first, by name.
-	async options(companyId: string) {
+	// A picker's search over the label it shows (asset name and ID), or given assets by id.
+	async options(companyId: string, query: OptionsQuery) {
+		const match = query.ids
+			? `AND d.id = ANY($2::uuid[])`
+			: query.q
+				? `AND (a."assetName" || ' (' || d.name || ')') ILIKE $2`
+				: "";
+		const params: unknown[] = [companyId];
+		if (query.ids) params.push(query.ids);
+		else if (query.q) params.push(likePattern(query.q));
 		const rows: {
 			id: string;
 			name: string;
@@ -1147,9 +1158,9 @@ export class AssetsDocumentsService {
 			disposalDate: string | null;
 		}[] = await this.dataSource.query(
 			`SELECT d.id, d.name, a."assetName", d.docstatus, a."disposalDate"::text AS "disposalDate"
-				 FROM assets a JOIN documents d ON d.id = a.id WHERE a."companyId" = $1 AND d.docstatus <> 2
-				 ORDER BY d.name`,
-			[companyId],
+				 FROM assets a JOIN documents d ON d.id = a.id WHERE a."companyId" = $1 AND d.docstatus <> 2 ${match}
+				 ORDER BY d.name, d.id LIMIT ${query.limit} OFFSET ${query.offset}`,
+			params,
 		);
 		return rows.map((row) => ({
 			id: row.id,

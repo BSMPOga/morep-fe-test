@@ -1,4 +1,4 @@
-import { apiRequest } from "../../api/client";
+import { apiRequest, listParams } from "../../api/client";
 
 export interface UserRow extends Record<string, unknown> {
 	id: string;
@@ -20,5 +20,15 @@ export interface RoleRow extends Record<string, unknown> {
 	grants: import("../../shared").PermissionGrant[];
 }
 
-export const listUsers = () => apiRequest<UserRow[]>("/users", { auth: true });
 export const listRoles = () => apiRequest<RoleRow[]>("/roles", { auth: true });
+export const getUser = (id: string) =>
+	apiRequest<UserRow>(`/users/${encodeURIComponent(id)}`, { auth: true });
+export const getRole = (id: string) =>
+	apiRequest<RoleRow>(`/roles/${encodeURIComponent(id)}`, { auth: true });
+
+// One page of the users or roles list, filtered and sorted by the server.
+type PageQuery = { offset?: number; limit?: number; order?: string; filters?: Record<string, string> };
+export const pageUsers = (query: PageQuery) =>
+	apiRequest<{ rows: UserRow[]; total: number }>(`/users/page?${listParams(query)}`, { auth: true });
+export const pageRoles = (query: PageQuery) =>
+	apiRequest<{ rows: RoleRow[]; total: number }>(`/roles/page?${listParams(query)}`, { auth: true });

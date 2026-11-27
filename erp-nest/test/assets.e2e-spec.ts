@@ -902,6 +902,15 @@ describe("assets (e2e)", () => {
 		expect(moved.body.message).toBe("Row 1: Asset does not exist");
 		const options = (await http().get("/assets/options").set(auth(b.token)).expect(200)).body;
 		expect(options.some((option: { id: string }) => option.id === laptop.id)).toBe(false);
+		// The picker's search finds an asset by its ID, and by id for a saved value, only in its own company.
+		const found = async (token: string, query: object) =>
+			(await http().get("/assets/options").query(query).set(auth(token)).expect(200)).body.map(
+				(option: { id: string }) => option.id,
+			);
+		expect(await found(a.token, { q: laptop.name })).toEqual([laptop.id]);
+		expect(await found(a.token, { ids: laptop.id })).toEqual([laptop.id]);
+		expect(await found(b.token, { ids: laptop.id })).toEqual([]);
+		expect(await found(a.token, { q: "%" })).toEqual([]);
 		expect((await postDepreciation(b.token, d("12-31")).expect(200)).body.posted).toBe(0);
 		expect(
 			(await doc(a.token, "Asset").get(laptop.name).expect(200)).body.payload.schedules[0].voucherNo,

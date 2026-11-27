@@ -3,6 +3,7 @@ import { z } from "zod";
 export * from "./auth";
 export * from "./permissions";
 export * from "./documents";
+export * from "./lists";
 export * from "./setup";
 
 export const healthSchema = z.object({

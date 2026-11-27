@@ -67,8 +67,18 @@ export class Api {
 
 	// A lookup from name to id for one master doctype, read from its link options. Throws on an unknown name.
 	async ids(token: string, doctype: string): Promise<(name: string) => string> {
-		const options = (await this.http().get(`/masters/${doctype}/options`).set(auth(token)).expect(200))
-			.body as { id: string; name: string }[];
+		const options: { id: string; name: string }[] = [];
+		for (let page: typeof options = []; options.length === 0 || page.length === 200;) {
+			page = (
+				await this.http()
+					.get(`/masters/${doctype}/options`)
+					.query({ limit: 200, offset: options.length })
+					.set(auth(token))
+					.expect(200)
+			).body;
+			options.push(...page);
+			if (page.length === 0) break;
+		}
 		return (name: string) => {
 			const found = options.find((option) => option.name === name);
 			if (!found) throw new Error(`No ${doctype} named ${name}`);

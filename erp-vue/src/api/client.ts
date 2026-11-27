@@ -138,3 +138,16 @@ export async function apiUpload<T>(path: string, form: FormData): Promise<T> {
 	await failIfNotOk(response);
 	return (await response.json()) as T;
 }
+
+// The query string of a list page or search. `filters` become keys of their own; blank values are left out.
+export function listParams(
+	query: { filters?: Record<string, string> } & Record<string, unknown>,
+): URLSearchParams {
+	const params = new URLSearchParams();
+	const { filters = {}, ...fixed } = query;
+	for (const [key, value] of Object.entries({ ...filters, ...fixed })) {
+		if (value !== undefined && value !== null && String(value).trim() !== "")
+			params.set(key, String(value).trim());
+	}
+	return params;
+}

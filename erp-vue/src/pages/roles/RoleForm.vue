@@ -8,7 +8,7 @@ import FormSection from "../../desk/FormSection.vue";
 import FormView from "../../desk/FormView.vue";
 import { ApiError, apiRequest } from "../../api/client";
 import { can } from "../../modules/access/access";
-import { listRoles, type RoleRow } from "../users/users.api";
+import { getRole, type RoleRow } from "../users/users.api";
 
 // A new role, or an existing role's permissions. System Manager is shown but cannot change.
 const route = useRoute();
@@ -34,11 +34,7 @@ const canSave = computed(() => !locked.value && (id.value ? can("core", "write")
 async function load() {
 	if (!id.value) return;
 	try {
-		role.value = (await listRoles()).find((candidate) => candidate.id === id.value) ?? null;
-		if (!role.value) {
-			error.value = "Role not found.";
-			return;
-		}
+		role.value = await getRole(id.value);
 		name.value = role.value.name;
 		grants.value = role.value.grants;
 		saved.value = JSON.stringify(grants.value);

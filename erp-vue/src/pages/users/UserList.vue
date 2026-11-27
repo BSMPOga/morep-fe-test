@@ -1,34 +1,53 @@
 <script setup lang="ts">
 import { Badge } from "frappe-ui";
-import { onMounted, ref } from "vue";
+import { ref } from "vue";
 import { useRouter } from "vue-router";
-import ListView from "../../desk/ListView.vue";
+import ListView, { type ListQuery } from "../../desk/ListView.vue";
 import { ApiError } from "../../api/client";
 import { can } from "../../modules/access/access";
-import { listUsers, type UserRow } from "./users.api";
+import { pageUsers, type UserRow } from "./users.api";
 
 const router = useRouter();
 const rows = ref<(UserRow & { status: string; roleNames: string })[]>([]);
 const loading = ref(true);
 const error = ref<string | null>(null);
 
-async function load() {
+const total = ref(0);
+let query: ListQuery = { filters: {}, newestFirst: true, pageSize: 20 };
+let latest = 0;
+
+// One page from the server; `append` reads the next page after the rows shown.
+async function load(append = false) {
+	const request = ++latest;
 	loading.value = true;
 	error.value = null;
 	try {
-		rows.value = (await listUsers()).map((user) => ({
+		const page = await pageUsers({
+			offset: append ? rows.value.length : 0,
+			limit: query.pageSize,
+			order: query.newestFirst ? "newest" : "oldest",
+			filters: query.filters,
+		});
+		if (request !== latest) return;
+		const loaded = page.rows.map((user) => ({
 			...user,
 			status: user.verified ? "Active" : "Awaiting verification",
 			roleNames: user.roles.map((role) => role.name).join(", ") || "No roles",
 		}));
+		const shown = new Set(append ? rows.value.map((row) => row.id) : []);
+		rows.value = [...(append ? rows.value : []), ...loaded.filter((row) => !shown.has(row.id))];
+		total.value = page.total;
 	} catch (cause) {
-		error.value = cause instanceof ApiError ? cause.message : "Could not load users.";
+		if (request === latest) error.value = cause instanceof ApiError ? cause.message : "Could not load users.";
 	} finally {
-		loading.value = false;
+		if (request === latest) loading.value = false;
 	}
 }
 
-onMounted(load);
+function onQuery(next: ListQuery) {
+	query = next;
+	void load();
+}
 </script>
 
 <template>
@@ -42,6 +61,7 @@ onMounted(load);
 			{ key: 'roleNames', label: 'Roles' },
 		]"
 		:rows="rows"
+		:total="total"
 		row-key="id"
 		:filters="[
 			{ key: 'fullName', label: 'Name' },
@@ -61,7 +81,9 @@ onMounted(load);
 		empty-icon="lucide-users"
 		empty-description="People who can sign in to your company."
 		@create="router.push('/desk/user/new')"
-		@refresh="load"
+		@refresh="load()"
+		@query="onQuery"
+		@more="load(true)"
 		@open="(row) => router.push(`/desk/user/${row.id}`)"
 	>
 		<template #cell-status="{ row }">

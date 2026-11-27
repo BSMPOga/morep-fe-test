@@ -3,6 +3,8 @@ import { Column, CreateDateColumn, Entity, Index, PrimaryGeneratedColumn, Update
 // docstatus: 0 = draft, 1 = submitted, 2 = cancelled. Only the lifecycle service changes it.
 @Entity("documents")
 @Index("IDX_documents_company_doctype_name", ["companyId", "doctype", "name"], { unique: true })
+// The list pages in this order.
+@Index("IDX_documents_company_doctype_created", ["companyId", "doctype", "createdAt", "id"])
 export class Document {
 	@PrimaryGeneratedColumn("uuid")
 	id!: string;

@@ -6,7 +6,7 @@ import { ApiError, apiRequest } from "../../api/client";
 import DeskHeader from "../../desk/DeskHeader.vue";
 import { can } from "../../modules/access/access";
 import { ganttBars } from "../../modules/projects/board";
-import { masterOptions, type MasterOption } from "../../modules/masters/masters.api";
+import AppLinkField from "../../components/ui/AppLinkField.vue";
 
 // A project's tasks as a Gantt chart (bars from expected start to end, overdue in red) or a Kanban board (a column
 // per status; moving a card saves the task's new status, so the task's own rules apply).
@@ -24,7 +24,6 @@ interface TaskRow {
 const route = useRoute();
 const router = useRouter();
 const view = computed(() => String(route.meta.view));
-const projects = ref<MasterOption[]>([]);
 const project = computed({
 	get: () => String(route.query.project ?? ""),
 	set: (value: string) => void router.replace({ query: { project: value } }),
@@ -68,14 +67,7 @@ const drop = (status: string) => {
 };
 
 watch(project, load);
-onMounted(async () => {
-	try {
-		projects.value = await masterOptions("Project");
-	} catch {
-		projects.value = [];
-	}
-	await load();
-});
+onMounted(load);
 
 const inputClass = "h-7 rounded border border-outline-gray-2 bg-surface-base px-2 text-base text-ink-gray-8";
 </script>
@@ -83,13 +75,13 @@ const inputClass = "h-7 rounded border border-outline-gray-2 bg-surface-base px-
 <template>
 	<DeskHeader :title="view === 'gantt' ? 'Gantt' : 'Kanban'" />
 	<div class="flex min-h-0 flex-1 flex-col gap-4 overflow-auto p-5">
-		<label class="flex max-w-xs flex-col gap-1 text-sm text-ink-gray-6"
-			>Project
-			<select v-model="project" aria-label="Project" :class="inputClass">
-				<option value="" disabled>Choose a project</option>
-				<option v-for="option in projects" :key="option.id" :value="option.id">{{ option.name }}</option>
-			</select>
-		</label>
+		<AppLinkField
+			v-model="project"
+			doctype="Project"
+			label="Project"
+			placeholder="Choose a project"
+			class="max-w-xs"
+		/>
 		<p v-if="error" role="alert" class="text-base text-ink-red-4">{{ error }}</p>
 
 		<div v-if="view === 'gantt'" role="list" aria-label="Gantt" class="flex flex-col gap-1">

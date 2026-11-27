@@ -7,7 +7,7 @@ import { ApiError, apiRequest } from "../../api/client";
 import { can } from "../access/access";
 import { documentAction, makeFrom, saveDraft, type DocumentRow } from "../documents/documents.api";
 import { doctypeFor } from "../documents/doctypes";
-import { masterOptions } from "../masters/masters.api";
+import { optionsByIds } from "../masters/masters.api";
 
 // The actions beyond save, submit and cancel on buying, selling and stock documents: an order's approval, hold and
 // close, and making the next document (an order from a quotation, an invoice from an order, a receipt or delivery note
@@ -256,14 +256,23 @@ onMounted(async () => {
 				await apiRequest<{ salesOrderApproval: string }>("/preferences", { auth: true })
 			).salesOrderApproval;
 		}
+		// Only the rows this document names are read.
 		if (["Purchase Invoice", "Purchase Receipt"].includes(props.doc.doctype)) {
+			const itemIds = ((payload.value.items as { itemId: string }[] | undefined) ?? []).map(
+				(row) => row.itemId,
+			);
 			fixedAssetItems.value = new Set(
-				(await masterOptions("Item")).filter((option) => option.isFixedAsset).map((option) => option.id),
+				(await optionsByIds("Item", itemIds))
+					.filter((option) => option.isFixedAsset)
+					.map((option) => option.id),
 			);
 		}
 		if (props.doc.doctype === "Request for Quotation") {
+			const supplierIds = ((payload.value.suppliers as { supplierId: string }[] | undefined) ?? []).map(
+				(row) => row.supplierId,
+			);
 			supplierNames.value = new Map(
-				(await masterOptions("Supplier")).map((option) => [option.id, option.name]),
+				(await optionsByIds("Supplier", supplierIds)).map((option) => [option.id, option.name]),
 			);
 		}
 	} catch {

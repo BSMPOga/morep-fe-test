@@ -1,6 +1,7 @@
 import { BusinessRuleException } from "../../common/errors";
 import { Injectable, NotFoundException } from "@nestjs/common";
-import { DataSource, EntityManager } from "typeorm";
+import { DataSource, EntityManager, ILike, In } from "typeorm";
+import { likePattern, type DocumentPageQuery } from "../../shared";
 import { NamingSeriesService } from "../naming-series/naming-series.service";
 import { AuditService } from "./audit.service";
 import { Document } from "./entities/document.entity";
@@ -173,6 +174,23 @@ export class DocumentLifecycleService {
 			where: { companyId, doctype },
 			order: { createdAt: "DESC" },
 			take: Math.min(Math.max(limit, 1), 2500),
+		});
+	}
+
+	// One page and the count of every match, for the list screen. The id breaks ties, so pages never overlap.
+	page(companyId: string, doctype: string, query: DocumentPageQuery): Promise<[Document[], number]> {
+		const direction = query.order === "oldest" ? "ASC" : "DESC";
+		return this.dataSource.getRepository(Document).findAndCount({
+			where: {
+				companyId,
+				doctype,
+				...(query.name ? { name: ILike(likePattern(query.name)) } : {}),
+				...(query.docstatus === undefined ? {} : { docstatus: query.docstatus }),
+				...(query.ids ? { id: In(query.ids) } : {}),
+			},
+			order: { createdAt: direction, id: direction },
+			skip: query.offset,
+			take: query.limit,
 		});
 	}
 

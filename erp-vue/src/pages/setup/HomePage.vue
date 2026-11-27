@@ -5,10 +5,10 @@ import { useRouter } from "vue-router";
 import DeskHeader from "../../desk/DeskHeader.vue";
 import { can } from "../../modules/access/access";
 import { getCompany } from "../../modules/company/company.api";
-import { listDocuments } from "../../modules/documents/documents.api";
+import { pageDocuments } from "../../modules/documents/documents.api";
 import { masterFor } from "../../modules/masters/definitions";
-import { listMasters } from "../../modules/masters/masters.api";
-import { listRoles, listUsers } from "../users/users.api";
+import { pageMasters } from "../../modules/masters/masters.api";
+import { listRoles, pageUsers } from "../users/users.api";
 
 // The setup home: a greeting with the first steps, then every module. Steps the user cannot act on are left out.
 interface Step {
@@ -68,14 +68,15 @@ onMounted(async () => {
 	companyName.value = (await quietly(getCompany, null))?.name ?? "";
 	const found: Step[] = [];
 	if (can("core", "create")) {
-		const users = await quietly(listUsers, []);
+		// Counts come from one-row pages; nothing reads the whole list.
+		const users = await quietly(() => pageUsers({ limit: 1 }), { rows: [], total: 0 });
 		found.push({
 			key: "team",
 			title: "Invite your team",
 			description: "Add the people you work with and choose what they can see.",
 			action: "Add User",
 			to: "/desk/user/new",
-			done: users.length > 1,
+			done: users.total > 1,
 		});
 		const roles = await quietly(listRoles, []);
 		found.push({
@@ -112,30 +113,36 @@ onMounted(async () => {
 		["Supplier", "buying", "Add a supplier", "Record someone you buy from.", "Add Supplier"],
 	] as const) {
 		if (!can(resource, "create")) continue;
-		const rows = await quietly(() => listMasters(doctype), []);
+		const rows = await quietly(() => pageMasters(doctype, { limit: 1 }), { rows: [], total: 0 });
 		const path = masterFor(doctype)!.path;
-		found.push({ key: doctype, title, description, action, to: `${path}/new`, done: rows.length > 0 });
+		found.push({ key: doctype, title, description, action, to: `${path}/new`, done: rows.total > 0 });
 	}
 	if (can("accounts", "create")) {
-		const journals = await quietly(() => listDocuments("Journal Entry", 100), []);
+		const journals = await quietly(() => pageDocuments("Journal Entry", { docstatus: 1, limit: 1 }), {
+			rows: [],
+			total: 0,
+		});
 		found.push({
 			key: "journal",
 			title: "Post your first journal entry",
 			description: "Record a balanced entry and submit it to the ledger.",
 			action: "New Journal Entry",
 			to: "/desk/journal-entry",
-			done: journals.some((doc) => doc.docstatus === 1),
+			done: journals.total > 0,
 		});
 	}
 	if (can("stock", "create")) {
-		const stock = await quietly(() => listDocuments("Stock Entry", 100), []);
+		const stock = await quietly(() => pageDocuments("Stock Entry", { docstatus: 1, limit: 1 }), {
+			rows: [],
+			total: 0,
+		});
 		found.push({
 			key: "stock",
 			title: "Receive your first stock",
 			description: "Record stock coming into a warehouse at its cost.",
 			action: "New Stock Entry",
 			to: "/desk/stock-entry",
-			done: stock.some((doc) => doc.docstatus === 1),
+			done: stock.total > 0,
 		});
 	}
 	steps.value = found;

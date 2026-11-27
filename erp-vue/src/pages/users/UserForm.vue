@@ -7,7 +7,7 @@ import FormSection from "../../desk/FormSection.vue";
 import FormView from "../../desk/FormView.vue";
 import { ApiError, apiRequest } from "../../api/client";
 import { can } from "../../modules/access/access";
-import { listRoles, listUsers, type RoleRow, type UserRow } from "./users.api";
+import { getUser, listRoles, type RoleRow, type UserRow } from "./users.api";
 
 // New user (an invitation), or an existing user's name and roles.
 const route = useRoute();
@@ -49,11 +49,7 @@ async function load() {
 	try {
 		roles.value = await listRoles();
 		if (id.value) {
-			user.value = (await listUsers()).find((candidate) => candidate.id === id.value) ?? null;
-			if (!user.value) {
-				error.value = "User not found.";
-				return;
-			}
+			user.value = await getUser(id.value);
 			email.value = user.value.email;
 			firstName.value = user.value.firstName ?? "";
 			lastName.value = user.value.lastName ?? "";

@@ -6,7 +6,7 @@ import { grants } from "../access/access";
 import { statusTheme } from "../buying/buying";
 import type { DocumentRow } from "../documents/documents.api";
 import { masterFor, toBody } from "../masters/definitions";
-import { clearMasterOptions, masterOptions } from "../masters/masters.api";
+import { optionsByIds, searchOptions } from "../masters/masters.api";
 import { TRANSACTION_FORMS } from "../transactions/forms";
 import AssetActions from "./AssetActions.vue";
 
@@ -15,7 +15,6 @@ const json = (body: unknown, status = 200) =>
 
 beforeEach(() => {
 	setSession({ accessToken: "tok", refreshToken: "ref" });
-	clearMasterOptions();
 });
 
 afterEach(() => {
@@ -77,31 +76,42 @@ describe("asset forms", () => {
 	});
 });
 
-describe("link options that are not masters", () => {
-	it("read assets, users, roles and purchase invoices from their own routes; documents are never cached", async () => {
+describe("link options", () => {
+	it("search each link's own route on the server, a page at a time, and read saved values by id", async () => {
 		const fetchMock = vi.fn(async (url: string) =>
 			String(url).includes("Purchase%20Invoice")
-				? json([
-						{ id: "p1", name: "ACC-PINV-1", docstatus: 1 },
-						{ id: "p2", name: "ACC-PINV-2", docstatus: 0 },
-					])
+				? json({
+						rows: [
+							{ id: "p1", name: "ACC-PINV-1", docstatus: 1 },
+							{ id: "p2", name: "ACC-PINV-2", docstatus: 0 },
+						],
+						total: 2,
+					})
 				: json([{ id: "x", name: "X" }]),
 		);
 		vi.stubGlobal("fetch", fetchMock);
 
-		expect(await masterOptions("Purchase Invoice")).toEqual([
+		// Documents search the list's page route by ID; only submitted ones can be picked.
+		expect(await searchOptions("Purchase Invoice", { q: "PINV" })).toEqual([
 			{ id: "p1", name: "ACC-PINV-1", docstatus: 1, disabled: false },
 			{ id: "p2", name: "ACC-PINV-2", docstatus: 0, disabled: true },
 		]);
-		await masterOptions("Asset");
-		await masterOptions("Asset");
-		await masterOptions("User");
-		await masterOptions("User");
-		await masterOptions("Role");
-		const urls = fetchMock.mock.calls.map(([url]) => String(url));
-		expect(urls.filter((url) => url.endsWith("/assets/options"))).toHaveLength(2);
-		expect(urls.filter((url) => url.endsWith("/users/options"))).toHaveLength(1);
-		expect(urls.some((url) => url.endsWith("/roles/options"))).toBe(true);
+		await searchOptions("Asset", { q: "lap", offset: 50 });
+		await searchOptions("User", {});
+		await searchOptions("Role", {});
+		await searchOptions("Item", { q: "bolt" });
+		await optionsByIds("Supplier", ["s1", "s2", "s1", ""]);
+		const urls = fetchMock.mock.calls.map(
+			([url]) => decodeURIComponent(String(url)).split(/\/(?=documents|assets|users|roles|masters)/)[1],
+		);
+		expect(urls).toEqual([
+			"documents/Purchase Invoice/page?name=PINV&offset=0&limit=50",
+			"assets/options?q=lap&offset=50&limit=50",
+			"users/options?offset=0&limit=50",
+			"roles/options?offset=0&limit=50",
+			"masters/Item/options?q=bolt&offset=0&limit=50",
+			"masters/Supplier/options?ids=s1,s2&offset=0&limit=2",
+		]);
 	});
 });
 

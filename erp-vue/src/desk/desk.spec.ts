@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/vue";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import ListView from "./ListView.vue";
 import { moduleForPath } from "./registry";
 import { timeAgo } from "./timeAgo";
@@ -66,6 +66,42 @@ describe("ListView", () => {
 		render(ListView, { props: props() });
 		await fireEvent.click(screen.getByRole("button", { name: "100" }));
 		expect(screen.getByText("25 of 25")).toBeTruthy();
+	});
+
+	it("with a total, leaves filtering, order and paging to the server", async () => {
+		vi.useFakeTimers();
+		try {
+			const page = rows.slice(0, 20);
+			const { emitted } = render(ListView, { props: props({ rows: page, total: 3000 }) });
+			await vi.runAllTimersAsync();
+			expect(emitted("query")).toEqual([[{ filters: {}, newestFirst: true, pageSize: 20 }]]);
+			// The rows show as given: no local sort, and the count is the server's.
+			const cells = screen.getAllByRole("cell").filter((cell) => cell.textContent?.includes("@"));
+			expect(cells[0].textContent).toContain("user0@acme.test");
+			expect(screen.getByText("20 of 3000")).toBeTruthy();
+
+			await fireEvent.click(screen.getByRole("button", { name: "Load More" }));
+			expect(emitted("more")).toHaveLength(1);
+
+			// Typing waits, then sends one query; the rows given are not filtered here.
+			await fireEvent.update(screen.getByLabelText("Email"), "u");
+			await fireEvent.update(screen.getByLabelText("Email"), "user3@");
+			expect(emitted("query")).toHaveLength(1);
+			await vi.advanceTimersByTimeAsync(300);
+			expect(emitted("query")).toHaveLength(2);
+			expect(emitted("query")[1]).toEqual([
+				{ filters: { email: "user3@" }, newestFirst: true, pageSize: 20 },
+			]);
+			expect(screen.getByText("20 of 3000")).toBeTruthy();
+
+			await fireEvent.click(screen.getByRole("button", { name: "Newest first" }));
+			await vi.runAllTimersAsync();
+			expect(emitted("query")[2]).toEqual([
+				{ filters: { email: "user3@" }, newestFirst: false, pageSize: 20 },
+			]);
+		} finally {
+			vi.useRealTimers();
+		}
 	});
 });
 

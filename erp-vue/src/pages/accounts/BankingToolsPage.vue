@@ -5,7 +5,8 @@ import { useRoute } from "vue-router";
 import { ApiError, apiRequest } from "../../api/client";
 import DeskHeader from "../../desk/DeskHeader.vue";
 import { can } from "../../modules/access/access";
-import { masterOptions, type MasterOption } from "../../modules/masters/masters.api";
+import AppLinkField from "../../components/ui/AppLinkField.vue";
+import { searchOptions, type MasterOption } from "../../modules/masters/masters.api";
 
 // Two banking tools: Bank Statement Import (a CSV statement becomes bank transactions) and Bank Clearance (the
 // vouchers through a bank account, with clearance dates set by hand).
@@ -22,7 +23,7 @@ interface Voucher {
 
 const route = useRoute();
 const tool = computed(() => String(route.meta.tool));
-const accounts = ref<MasterOption[]>([]);
+const enabled = (option: MasterOption) => !option.disabled;
 const bankAccountId = ref("");
 const csv = ref("");
 const fromDate = ref(new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10));
@@ -98,12 +99,12 @@ watch(tool, () => {
 	vouchers.value = [];
 	notice.value = null;
 });
+// Starts on the first enabled bank account.
 onMounted(async () => {
 	try {
-		accounts.value = (await masterOptions("Bank Account")).filter((option) => !option.disabled);
-		bankAccountId.value = accounts.value[0]?.id ?? "";
+		bankAccountId.value = (await searchOptions("Bank Account", {})).find(enabled)?.id ?? "";
 	} catch {
-		accounts.value = [];
+		// The picker still works.
 	}
 });
 
@@ -114,14 +115,13 @@ const inputClass = "h-7 rounded border border-outline-gray-2 bg-surface-base px-
 	<DeskHeader :title="tool === 'import' ? 'Bank Statement Import' : 'Bank Clearance'" />
 	<div class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-5">
 		<div class="flex flex-wrap items-end gap-3">
-			<label class="flex flex-col gap-1 text-sm text-ink-gray-6"
-				>Bank Account
-				<select v-model="bankAccountId" aria-label="Bank Account" :class="inputClass">
-					<option v-for="account in accounts" :key="account.id" :value="account.id">
-						{{ account.name }}
-					</option>
-				</select>
-			</label>
+			<AppLinkField
+				v-model="bankAccountId"
+				doctype="Bank Account"
+				:pick="enabled"
+				label="Bank Account"
+				class="w-64"
+			/>
 			<template v-if="tool === 'clearance'">
 				<label class="flex flex-col gap-1 text-sm text-ink-gray-6"
 					>From Date <input v-model="fromDate" type="date" aria-label="From Date" :class="inputClass"

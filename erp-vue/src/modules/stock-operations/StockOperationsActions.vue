@@ -7,7 +7,8 @@ import { ApiError } from "../../api/client";
 import { can } from "../access/access";
 import { documentAction, makeFrom, type DocumentRow } from "../documents/documents.api";
 import { doctypeFor } from "../documents/doctypes";
-import { masterOptions, type MasterOption } from "../masters/masters.api";
+import AppLinkField from "../../components/ui/AppLinkField.vue";
+import type { MasterOption } from "../masters/masters.api";
 
 // A pick list makes its delivery note, or a stock entry into the warehouse chosen; a submitted shipment is booked
 // with its carrier (AWB number) and then tracked.
@@ -16,7 +17,6 @@ const emit = defineEmits<{ changed: [doc: DocumentRow]; error: [message: string]
 const router = useRouter();
 const busy = ref(false);
 const mode = ref<"" | "transfer" | "book" | "track">("");
-const warehouses = ref<MasterOption[]>([]);
 const target = ref("");
 const booking = ref({ carrier: "", awbNumber: "", shipmentAmount: "" });
 const tracking = ref<string>(TRACKING_STATUSES[0]);
@@ -55,16 +55,7 @@ const make = (doctype: string, body: Record<string, unknown> = {}) =>
 const act = (action: string, body: Record<string, unknown>) =>
 	run(async () => emit("changed", await documentAction(props.doc.doctype, props.doc.name, action, body)));
 
-async function startTransfer() {
-	mode.value = "transfer";
-	try {
-		warehouses.value = (await masterOptions("Warehouse")).filter(
-			(option) => !option.isGroup && !option.disabled,
-		);
-	} catch {
-		warehouses.value = [];
-	}
-}
+const ledgerWarehouse = (option: MasterOption) => !option.isGroup && !option.disabled;
 
 const inputClass = "h-7 rounded border border-outline-gray-2 bg-surface-base px-2 text-base text-ink-gray-8";
 </script>
@@ -75,12 +66,14 @@ const inputClass = "h-7 rounded border border-outline-gray-2 bg-surface-base px-
 	>
 	<template v-if="show.transfer">
 		<template v-if="mode === 'transfer'">
-			<select v-model="target" aria-label="Target Warehouse" :class="inputClass">
-				<option value="" disabled>Target Warehouse</option>
-				<option v-for="warehouse in warehouses" :key="warehouse.id" :value="warehouse.id">
-					{{ warehouse.name }}
-				</option>
-			</select>
+			<AppLinkField
+				v-model="target"
+				doctype="Warehouse"
+				:pick="ledgerWarehouse"
+				aria-label="Target Warehouse"
+				placeholder="Target Warehouse"
+				class="w-56"
+			/>
 			<Button variant="subtle" :disabled="busy" @click="mode = ''">Back</Button>
 			<Button
 				variant="solid"
@@ -90,7 +83,7 @@ const inputClass = "h-7 rounded border border-outline-gray-2 bg-surface-base px-
 				>Create Stock Entry</Button
 			>
 		</template>
-		<Button v-else variant="solid" :disabled="busy" @click="startTransfer">Create Stock Entry</Button>
+		<Button v-else variant="solid" :disabled="busy" @click="mode = 'transfer'">Create Stock Entry</Button>
 	</template>
 	<template v-if="show.book">
 		<template v-if="mode === 'book'">

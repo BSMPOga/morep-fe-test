@@ -1,39 +1,65 @@
 <script setup lang="ts">
 import { Badge } from "frappe-ui";
-import { computed, onMounted, ref } from "vue";
+import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import ListView from "../../desk/ListView.vue";
+import ListView, { type ListQuery } from "../../desk/ListView.vue";
 import { ApiError } from "../../api/client";
 import { can } from "../../modules/access/access";
-import { createDocument, listDocuments, type DocumentRow } from "../../modules/documents/documents.api";
+import { createDocument, pageDocuments, type DocumentRow } from "../../modules/documents/documents.api";
 import { doctypeFor } from "../../modules/documents/doctypes";
 import { statusTheme } from "../../modules/buying/buying";
 
+// The Status filter picks a docstatus; the server filters on it. Buying statuses (To Bill, Unpaid, ...) show in
+// the column but are not a filter.
 const STATUS = ["Draft", "Submitted", "Cancelled"];
-// Buying statuses (To Bill, Unpaid, ...) are filtered by what the list holds.
 const THEMES = ["gray", "green", "red"] as const;
 
 const route = useRoute();
 const router = useRouter();
 const definition = computed(() => doctypeFor(String(route.meta.doctype))!);
 const rows = ref<(DocumentRow & { status: string; postingDate: string })[]>([]);
+const total = ref(0);
 const loading = ref(true);
 const error = ref<string | null>(null);
+let query: ListQuery = { filters: {}, newestFirst: true, pageSize: 20 };
+// Only the latest request may fill the list, so a slow earlier answer cannot overwrite a newer filter's rows.
+let latest = 0;
 
-async function load() {
+// `append` loads the next page after the rows shown; otherwise the first page replaces them.
+async function load(append = false) {
+	const request = ++latest;
 	loading.value = true;
 	error.value = null;
 	try {
-		rows.value = (await listDocuments(definition.value.doctype)).map((doc) => ({
+		const docstatus = STATUS.indexOf(query.filters.status ?? "");
+		const page = await pageDocuments(definition.value.doctype, {
+			offset: append ? rows.value.length : 0,
+			limit: query.pageSize,
+			name: query.filters.name?.trim(),
+			docstatus: docstatus < 0 ? undefined : docstatus,
+			order: query.newestFirst ? "newest" : "oldest",
+		});
+		if (request !== latest) return;
+		const loaded = page.rows.map((doc) => ({
 			...doc,
 			status: doc.status ?? STATUS[doc.docstatus] ?? "",
 			postingDate: String(doc.payload?.postingDate ?? ""),
 		}));
+		// A document created since the last page shifts the offsets; skip rows already shown.
+		const shown = new Set(append ? rows.value.map((row) => row.id) : []);
+		rows.value = [...(append ? rows.value : []), ...loaded.filter((row) => !shown.has(row.id))];
+		total.value = page.total;
 	} catch (cause) {
-		error.value = cause instanceof ApiError ? cause.message : "Could not load the list.";
+		if (request === latest)
+			error.value = cause instanceof ApiError ? cause.message : "Could not load the list.";
 	} finally {
-		loading.value = false;
+		if (request === latest) loading.value = false;
 	}
+}
+
+function onQuery(next: ListQuery) {
+	query = next;
+	void load();
 }
 
 async function create() {
@@ -44,8 +70,6 @@ async function create() {
 		error.value = cause instanceof ApiError ? cause.message : "Could not create the document.";
 	}
 }
-
-onMounted(load);
 </script>
 
 <template>
@@ -58,6 +82,7 @@ onMounted(load);
 			...(definition.listColumns ?? [{ key: 'postingDate', label: 'Posting Date' }]),
 		]"
 		:rows="rows"
+		:total="total"
 		row-key="id"
 		:filters="[
 			{ key: 'name', label: 'ID' },
@@ -73,7 +98,9 @@ onMounted(load);
 		:empty-icon="definition.icon"
 		:empty-description="definition.description"
 		@create="create"
-		@refresh="load"
+		@refresh="load()"
+		@query="onQuery"
+		@more="load(true)"
 		@open="(row) => router.push(`${definition.path}/${encodeURIComponent(String(row.name))}`)"
 	>
 		<template #cell-status="{ row }">
