@@ -1,0 +1,1604 @@
+{
+	"AD": [
+		{
+			"title": "Andorra VAT",
+			"account": "VAT",
+			"rate": "4.5",
+			"isDefault": false
+		}
+	],
+	"AE": [
+		{
+			"title": "UAE VAT 5%",
+			"account": "VAT 5%",
+			"rate": "5.0",
+			"isDefault": false
+		},
+		{
+			"title": "UAE VAT Zero",
+			"account": "VAT Zero",
+			"rate": "0.0",
+			"isDefault": false
+		},
+		{
+			"title": "UAE VAT Exempted",
+			"account": "VAT Exempted",
+			"rate": "0.0",
+			"isDefault": false
+		},
+		{
+			"title": "UAE Excise 50%",
+			"account": "Excise 50%",
+			"rate": "50.0",
+			"isDefault": false
+		},
+		{
+			"title": "UAE Excise 100%",
+			"account": "Excise 100%",
+			"rate": "100.0",
+			"isDefault": false
+		}
+	],
+	"AG": [
+		{
+			"title": "Antigua & Barbuda Sales Tax",
+			"account": "ABST",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"AL": [
+		{
+			"title": "Albania VAT",
+			"account": "VAT",
+			"rate": "20.0",
+			"isDefault": false
+		}
+	],
+	"AM": [
+		{
+			"title": "Armenia Tax",
+			"account": "VAT",
+			"rate": "20.0",
+			"isDefault": false
+		}
+	],
+	"AO": [
+		{
+			"title": "Angola VAT",
+			"account": "VAT",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"AR": [
+		{
+			"title": "Argentina Tax",
+			"account": "VAT",
+			"rate": "21.0",
+			"isDefault": false
+		}
+	],
+	"AT": [
+		{
+			"title": "Austria Tax",
+			"account": "VAT",
+			"rate": "20.0",
+			"isDefault": false
+		}
+	],
+	"AW": [
+		{
+			"title": "Aruba Tax",
+			"account": "VAT",
+			"rate": "1.5",
+			"isDefault": false
+		}
+	],
+	"AZ": [
+		{
+			"title": "Azerbaijan Tax",
+			"account": "GST",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"BA": [
+		{
+			"title": "Bosnia & Herzegovina Tax",
+			"account": "VAT",
+			"rate": "17.0",
+			"isDefault": false
+		}
+	],
+	"BB": [
+		{
+			"title": "Barbados Tax",
+			"account": "VAT",
+			"rate": "17.5",
+			"isDefault": false
+		}
+	],
+	"BD": [
+		{
+			"title": "Bangladesh Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"BE": [
+		{
+			"title": "Belgium VAT 21%",
+			"account": "VAT 21%",
+			"rate": "21.0",
+			"isDefault": true
+		},
+		{
+			"title": "Belgium VAT 12%",
+			"account": "VAT 12%",
+			"rate": "12.0",
+			"isDefault": false
+		},
+		{
+			"title": "Belgium VAT 6%",
+			"account": "VAT 6%",
+			"rate": "6.0",
+			"isDefault": false
+		},
+		{
+			"title": "Belgium VAT 0%",
+			"account": "VAT 0%",
+			"rate": "0.0",
+			"isDefault": false
+		}
+	],
+	"BF": [
+		{
+			"title": "Burkina Faso Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"BG": [
+		{
+			"title": "Bulgaria VAT 20%",
+			"account": "VAT 20%",
+			"rate": "20.0",
+			"isDefault": true
+		},
+		{
+			"title": "Bulgaria VAT 7%",
+			"account": "VAT 7%",
+			"rate": "7.0",
+			"isDefault": false
+		}
+	],
+	"BI": [
+		{
+			"title": "Burundi Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"BJ": [
+		{
+			"title": "Benin Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"BO": [
+		{
+			"title": "Bolivia Tax",
+			"account": "VAT",
+			"rate": "13.0",
+			"isDefault": false
+		}
+	],
+	"BR": [
+		{
+			"title": "Brazil ICMS 19%",
+			"account": "ICMS 19%",
+			"rate": "19.0",
+			"isDefault": true
+		},
+		{
+			"title": "Brazil ICMS 17%",
+			"account": "ICMS 17%",
+			"rate": "17.0",
+			"isDefault": false
+		},
+		{
+			"title": "Brazil PIS 1.65%",
+			"account": "PIS 1.65%",
+			"rate": "1.65",
+			"isDefault": false
+		},
+		{
+			"title": "Brazil COFINS 7.6%",
+			"account": "COFINS 7.6%",
+			"rate": "7.6",
+			"isDefault": false
+		},
+		{
+			"title": "Brazil COFINS 5.0%",
+			"account": "ISS 5%",
+			"rate": "5.0",
+			"isDefault": false
+		}
+	],
+	"BS": [
+		{
+			"title": "Bahamas Tax",
+			"account": "VAT",
+			"rate": "7.5",
+			"isDefault": false
+		}
+	],
+	"BT": [
+		{
+			"title": "Bhutan Tax",
+			"account": "VAT",
+			"rate": "50.0",
+			"isDefault": false
+		}
+	],
+	"BW": [
+		{
+			"title": "Botswana Tax 14%",
+			"account": "VAT",
+			"rate": "14.0",
+			"isDefault": false
+		},
+		{
+			"title": "Botswana Tax 12%",
+			"account": "VAT",
+			"rate": "12.0",
+			"isDefault": true
+		}
+	],
+	"BY": [
+		{
+			"title": "Belarus Tax",
+			"account": "VAT",
+			"rate": "20.0",
+			"isDefault": false
+		}
+	],
+	"BZ": [
+		{
+			"title": "Belize Tax",
+			"account": "GST",
+			"rate": "12.5",
+			"isDefault": false
+		}
+	],
+	"CA": [
+		{
+			"title": "Canada GST 5%",
+			"account": "GST",
+			"rate": "5.0",
+			"isDefault": true
+		},
+		{
+			"title": "Canada HST 15%",
+			"account": "HST",
+			"rate": "15.0",
+			"isDefault": false
+		},
+		{
+			"title": "Canada PST 8%",
+			"account": "PST 8%",
+			"rate": "8.0",
+			"isDefault": false
+		},
+		{
+			"title": "Canada PST 7%",
+			"account": "PST 7%",
+			"rate": "7.0",
+			"isDefault": false
+		},
+		{
+			"title": "Canada PST 5%",
+			"account": "PST 5%",
+			"rate": "5.0",
+			"isDefault": false
+		}
+	],
+	"CF": [
+		{
+			"title": "Central African Republic Tax",
+			"account": "VAT",
+			"rate": "19.0",
+			"isDefault": false
+		}
+	],
+	"CG": [
+		{
+			"title": "Congo Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"CH": [
+		{
+			"title": "Switzerland normal VAT",
+			"account": "VAT 8.1%",
+			"rate": "8.1",
+			"isDefault": true
+		},
+		{
+			"title": "Switzerland reduced VAT",
+			"account": "VAT 2.6%",
+			"rate": "2.6",
+			"isDefault": false
+		},
+		{
+			"title": "Switzerland lodging VAT",
+			"account": "VAT 3.8%",
+			"rate": "3.8",
+			"isDefault": false
+		}
+	],
+	"CI": [
+		{
+			"title": "Ivory Coast",
+			"account": "Metric",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"CL": [
+		{
+			"title": "Chile Tax",
+			"account": "VAT",
+			"rate": "19.0",
+			"isDefault": false
+		}
+	],
+	"CM": [
+		{
+			"title": "Cameroon Tax",
+			"account": "VAT",
+			"rate": "19.25",
+			"isDefault": false
+		}
+	],
+	"CN": [
+		{
+			"title": "China Tax",
+			"account": "VAT",
+			"rate": "17.0",
+			"isDefault": false
+		}
+	],
+	"CO": [
+		{
+			"title": "Colombia Tax",
+			"account": "VAT",
+			"rate": "16.0",
+			"isDefault": false
+		}
+	],
+	"CR": [
+		{
+			"title": "Costa Rica",
+			"account": "VAT",
+			"rate": "13.0",
+			"isDefault": false
+		}
+	],
+	"CU": [
+		{
+			"title": "Cuba Tax",
+			"account": "VAT",
+			"rate": "20.0",
+			"isDefault": false
+		}
+	],
+	"CV": [
+		{
+			"title": "Cape Verde Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"CY": [
+		{
+			"title": "Cyprus Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"CZ": [
+		{
+			"title": "Czech Republic VAT 21%",
+			"account": "VAT 21%",
+			"rate": "21.0",
+			"isDefault": true
+		},
+		{
+			"title": "Czech Republic VAT 15%",
+			"account": "VAT 15%",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"DJ": [
+		{
+			"title": "Dijbouti Tax",
+			"account": "VAT",
+			"rate": "33.0",
+			"isDefault": false
+		}
+	],
+	"DK": [
+		{
+			"title": "Denmark Tax",
+			"account": "VAT",
+			"rate": "25.0",
+			"isDefault": false
+		}
+	],
+	"DM": [
+		{
+			"title": "Dominica Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"DO": [
+		{
+			"title": "Dominican Republic Tax",
+			"account": "ITBIS",
+			"rate": "16.0",
+			"isDefault": false
+		}
+	],
+	"DZ": [
+		{
+			"title": "Algeria TVA 19%",
+			"account": "TVA 19%",
+			"rate": "19.0",
+			"isDefault": true
+		},
+		{
+			"title": "Algeria TVA 9%",
+			"account": "TVA 9%",
+			"rate": "9.0",
+			"isDefault": false
+		}
+	],
+	"EC": [
+		{
+			"title": "Ecuador Tax",
+			"account": "VAT",
+			"rate": "12.0",
+			"isDefault": false
+		}
+	],
+	"EE": [
+		{
+			"title": "Estonia Tax",
+			"account": "VAT",
+			"rate": "20.0",
+			"isDefault": false
+		}
+	],
+	"EG": [
+		{
+			"title": "Egypt Tax",
+			"account": "GST",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"ER": [
+		{
+			"title": "Eritrea Tax",
+			"account": "VAT",
+			"rate": "4.0",
+			"isDefault": false
+		}
+	],
+	"ES": [
+		{
+			"title": "Spain Tax",
+			"account": "VAT",
+			"rate": "21.0",
+			"isDefault": false
+		}
+	],
+	"ET": [
+		{
+			"title": "Ethiopia Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"FI": [
+		{
+			"title": "Finland Tax",
+			"account": "VAT",
+			"rate": "24.0",
+			"isDefault": false
+		}
+	],
+	"FJ": [
+		{
+			"title": "Fiji Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"FM": [
+		{
+			"title": "Micronesia Tax",
+			"account": "VAT",
+			"rate": "5.0",
+			"isDefault": false
+		}
+	],
+	"GA": [
+		{
+			"title": "Gabon Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"GB": [
+		{
+			"title": "United Kingdom Tax",
+			"account": "VAT",
+			"rate": "20.0",
+			"isDefault": false
+		}
+	],
+	"GD": [
+		{
+			"title": "Grenada Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"GE": [
+		{
+			"title": "Georgia Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"GH": [
+		{
+			"title": "Ghana Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"GM": [
+		{
+			"title": "Gambia Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"GN": [
+		{
+			"title": "Guinea Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"GQ": [
+		{
+			"title": "Equatorial Guinea",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"GR": [
+		{
+			"title": "Greece VAT 23%",
+			"account": "VAT 23%",
+			"rate": "23.0",
+			"isDefault": true
+		},
+		{
+			"title": "Greece VAT 9%",
+			"account": "VAT 9%",
+			"rate": "9.0",
+			"isDefault": false
+		}
+	],
+	"GT": [
+		{
+			"title": "Guatemala Tax",
+			"account": "IVA",
+			"rate": "12.0",
+			"isDefault": false
+		}
+	],
+	"GU": [
+		{
+			"title": "Guam Tax",
+			"account": "VAT",
+			"rate": "4.0",
+			"isDefault": false
+		}
+	],
+	"GY": [
+		{
+			"title": "Guyana Tax",
+			"account": "GST",
+			"rate": "16.0",
+			"isDefault": false
+		}
+	],
+	"HN": [
+		{
+			"title": "Honduras Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"HR": [
+		{
+			"title": "Croatia VAT 25%",
+			"account": "VAT 25%",
+			"rate": "25.0",
+			"isDefault": true
+		},
+		{
+			"title": "Croatia VAT 10%",
+			"account": "VAT 10%",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"HT": [
+		{
+			"title": "Haiti Tax",
+			"account": "VAT",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"HU": [
+		{
+			"title": "Hungary Tax",
+			"account": "VAT",
+			"rate": "27.0",
+			"isDefault": false
+		}
+	],
+	"ID": [
+		{
+			"title": "Sales Tax",
+			"account": "PPN Keluaran",
+			"rate": "11.0",
+			"isDefault": false
+		},
+		{
+			"title": "Purchase Tax",
+			"account": "PPN Masukan",
+			"rate": "11.0",
+			"isDefault": false
+		}
+	],
+	"IE": [
+		{
+			"title": "Ireland Tax",
+			"account": "VAT",
+			"rate": "23.0",
+			"isDefault": false
+		}
+	],
+	"IL": [
+		{
+			"title": "Israel Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"IM": [
+		{
+			"title": "Isle of Man VAT 20%",
+			"account": "VAT",
+			"rate": "20.0",
+			"isDefault": true
+		},
+		{
+			"title": "Isle of Man VAT 5%",
+			"account": "VAT",
+			"rate": "5.0",
+			"isDefault": false
+		}
+	],
+	"IR": [
+		{
+			"title": "Iran Tax",
+			"account": "VAT",
+			"rate": "7.0",
+			"isDefault": false
+		}
+	],
+	"IS": [
+		{
+			"title": "Iceland VAT 25.5%",
+			"account": "VAT 25.5%",
+			"rate": "25.5",
+			"isDefault": true
+		},
+		{
+			"title": "Iceland VAT 7.5%",
+			"account": "VAT 7.5%",
+			"rate": "7.5",
+			"isDefault": false
+		}
+	],
+	"IT": [
+		{
+			"title": "Italy VAT 22%",
+			"account": "IVA 22%",
+			"rate": "22.0",
+			"isDefault": true
+		},
+		{
+			"title": "Italy VAT 10%",
+			"account": "IVA 10%",
+			"rate": "10.0",
+			"isDefault": false
+		},
+		{
+			"title": "Italy VAT 4%",
+			"account": "IVA 4%",
+			"rate": "4.0",
+			"isDefault": false
+		}
+	],
+	"JM": [
+		{
+			"title": "Jamaica Tax",
+			"account": "GCT",
+			"rate": "16.5",
+			"isDefault": false
+		}
+	],
+	"JO": [
+		{
+			"title": "Jordan Tax",
+			"account": "VAT",
+			"rate": "16.0",
+			"isDefault": false
+		}
+	],
+	"JP": [
+		{
+			"title": "Japan Tax 10%",
+			"account": "CT 10%",
+			"rate": "10.0",
+			"isDefault": true
+		},
+		{
+			"title": "Japan Tax 8%",
+			"account": "CT 8%",
+			"rate": "8.0",
+			"isDefault": false
+		}
+	],
+	"KE": [
+		{
+			"title": "Kenya Tax",
+			"account": "VAT",
+			"rate": "16.0",
+			"isDefault": false
+		}
+	],
+	"KG": [
+		{
+			"title": "Kyrgyztan Tax",
+			"account": "VAT",
+			"rate": "12.0",
+			"isDefault": false
+		}
+	],
+	"KH": [
+		{
+			"title": "Cambodia Tax",
+			"account": "VAT",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"KM": [
+		{
+			"title": "Comoros Tax",
+			"account": "VAT",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"KP": [
+		{
+			"title": "North Korea",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"KR": [
+		{
+			"title": "South Korea Tax",
+			"account": "VAT",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"KZ": [
+		{
+			"title": "Kazakhstan Tax",
+			"account": "VAT",
+			"rate": "12.0",
+			"isDefault": false
+		}
+	],
+	"LA": [
+		{
+			"title": "Lao Republic Tax",
+			"account": "VAT",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"LB": [
+		{
+			"title": "Lebanon Tax",
+			"account": "VAT",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"LC": [
+		{
+			"title": "St Lucia Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"LI": [
+		{
+			"title": "Liechtenstein Tax",
+			"account": "VAT",
+			"rate": "8.0",
+			"isDefault": false
+		}
+	],
+	"LK": [
+		{
+			"title": "Sri Lanka Tax",
+			"account": "VAT",
+			"rate": "12.0",
+			"isDefault": false
+		}
+	],
+	"LT": [
+		{
+			"title": "Lithunia Tax",
+			"account": "VAT",
+			"rate": "21.0",
+			"isDefault": false
+		}
+	],
+	"LU": [
+		{
+			"title": "Luxembourg VAT 15%",
+			"account": "VAT 15%",
+			"rate": "15.0",
+			"isDefault": true
+		},
+		{
+			"title": "Luxembourg VAT 3%",
+			"account": "VAT 3%",
+			"rate": "3.0",
+			"isDefault": false
+		}
+	],
+	"LV": [
+		{
+			"title": "Latvia Tax",
+			"account": "VAT",
+			"rate": "20.0",
+			"isDefault": false
+		}
+	],
+	"MA": [
+		{
+			"title": "Morroco VAT 20%",
+			"account": "VAT 20%",
+			"rate": "20.0",
+			"isDefault": true
+		},
+		{
+			"title": "Morroco VAT 10%",
+			"account": "VAT 10%",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"MC": [
+		{
+			"title": "Monaco Tax 19.6%",
+			"account": "VAT 19.6%",
+			"rate": "19.6",
+			"isDefault": true
+		},
+		{
+			"title": "Monaco Tax 5.5%",
+			"account": "VAT 5,5%",
+			"rate": "5.5",
+			"isDefault": false
+		}
+	],
+	"MD": [
+		{
+			"title": "Moldova VAT 20%",
+			"account": "VAT 20%",
+			"rate": "20.0",
+			"isDefault": true
+		},
+		{
+			"title": "Moldova VAT 8%",
+			"account": "VAT 8%",
+			"rate": "8.0",
+			"isDefault": false
+		}
+	],
+	"ME": [
+		{
+			"title": "Montenegro Tax 17%",
+			"account": "VAT 17%",
+			"rate": "17.0",
+			"isDefault": true
+		},
+		{
+			"title": "Montenegro Tax 7%",
+			"account": "VAT 7%",
+			"rate": "7.0",
+			"isDefault": false
+		}
+	],
+	"MG": [
+		{
+			"title": "Madagascar Tax",
+			"account": "VAT",
+			"rate": "20.0",
+			"isDefault": false
+		}
+	],
+	"MK": [
+		{
+			"title": "Macedonia VAT 18%",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": true
+		},
+		{
+			"title": "Macedonia VAT 5%",
+			"account": "VAT",
+			"rate": "5.0",
+			"isDefault": false
+		}
+	],
+	"ML": [
+		{
+			"title": "Mali Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"MM": [
+		{
+			"title": "Myanamar Tax",
+			"account": "VAT",
+			"rate": "30.0",
+			"isDefault": false
+		}
+	],
+	"MN": [
+		{
+			"title": "Mongolia Tax",
+			"account": "VAT",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"MR": [
+		{
+			"title": "Mauritania Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"MT": [
+		{
+			"title": "Malta Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"MU": [
+		{
+			"title": "Mauritius Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"MW": [
+		{
+			"title": "Malawi Tax",
+			"account": "VAT",
+			"rate": "16.5",
+			"isDefault": false
+		}
+	],
+	"MX": [
+		{
+			"title": "Mexico Tax",
+			"account": "IVA",
+			"rate": "16.0",
+			"isDefault": false
+		}
+	],
+	"MY": [
+		{
+			"title": "Malaysia GST 6%",
+			"account": "GST",
+			"rate": "6.0",
+			"isDefault": true
+		},
+		{
+			"title": "Malaysia GST 5%",
+			"account": "GST",
+			"rate": "5.0",
+			"isDefault": false
+		},
+		{
+			"title": "Malaysia GST 10%",
+			"account": "GST",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"MZ": [
+		{
+			"title": "Mozambique Tax",
+			"account": "VAT",
+			"rate": "17.0",
+			"isDefault": false
+		}
+	],
+	"NA": [
+		{
+			"title": "Namibia Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"NG": [
+		{
+			"title": "Nigeria Tax",
+			"account": "VAT",
+			"rate": "5",
+			"isDefault": false
+		}
+	],
+	"NI": [
+		{
+			"title": "Nicaragua Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"NL": [
+		{
+			"title": "Netherlands VAT 21%",
+			"account": "VAT 21%",
+			"rate": "21.0",
+			"isDefault": true
+		},
+		{
+			"title": "Netherlands VAT 6%",
+			"account": "VAT 6%",
+			"rate": "6.0",
+			"isDefault": false
+		}
+	],
+	"NO": [
+		{
+			"title": "Norway VAT 25%",
+			"account": "VAT 25%",
+			"rate": "25.0",
+			"isDefault": true
+		},
+		{
+			"title": "Norway VAT 12%",
+			"account": "VAT 12%",
+			"rate": "12.0",
+			"isDefault": false
+		}
+	],
+	"NP": [
+		{
+			"title": "Nepal Tax",
+			"account": "VAT",
+			"rate": "13.0",
+			"isDefault": false
+		}
+	],
+	"NZ": [
+		{
+			"title": "New Zealand",
+			"account": "GST",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"PA": [
+		{
+			"title": "Panama Tax",
+			"account": "VAT",
+			"rate": "7.0",
+			"isDefault": false
+		}
+	],
+	"PE": [
+		{
+			"title": "Peru Tax",
+			"account": "VAT",
+			"rate": "16.0",
+			"isDefault": false
+		}
+	],
+	"PG": [
+		{
+			"title": "Papua New Guinea Tax",
+			"account": "VAT",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"PH": [
+		{
+			"title": "Philippines Tax",
+			"account": "VAT",
+			"rate": "12.0",
+			"isDefault": false
+		}
+	],
+	"PK": [
+		{
+			"title": "Pakistan Tax",
+			"account": "GST",
+			"rate": "17.0",
+			"isDefault": false
+		}
+	],
+	"PL": [
+		{
+			"title": "Poland VAT 23%",
+			"account": "VAT 23%",
+			"rate": "23.0",
+			"isDefault": true
+		},
+		{
+			"title": "Poland VAT 7%",
+			"account": "VAT 7%",
+			"rate": "7",
+			"isDefault": false
+		}
+	],
+	"PT": [
+		{
+			"title": "Portugal Tax",
+			"account": "VAT",
+			"rate": "23.0",
+			"isDefault": false
+		}
+	],
+	"PY": [
+		{
+			"title": "Paraguay Tax",
+			"account": "VAT",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"RO": [
+		{
+			"title": "Romania Tax",
+			"account": "VAT",
+			"rate": "24.0",
+			"isDefault": false
+		}
+	],
+	"RS": [
+		{
+			"title": "Serbia Tax",
+			"account": "VAT",
+			"rate": "20.0",
+			"isDefault": false
+		}
+	],
+	"RU": [
+		{
+			"title": "Russia VAT 18%",
+			"account": "VAT 18%",
+			"rate": "18.0",
+			"isDefault": true
+		},
+		{
+			"title": "Russia VAT 10%",
+			"account": "VAT 10%",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"RW": [
+		{
+			"title": "Rwanda Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"SB": [
+		{
+			"title": "Solomon Islands Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"SC": [
+		{
+			"title": "Seychelles Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"SD": [
+		{
+			"title": "Sudan Tax",
+			"account": "VAT",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"SG": [
+		{
+			"title": "Singapore Tax",
+			"account": "GST",
+			"rate": "7.0",
+			"isDefault": false
+		}
+	],
+	"SI": [
+		{
+			"title": "Slovenia VAT 22%",
+			"account": "VAT 22%",
+			"rate": "22.0",
+			"isDefault": true
+		},
+		{
+			"title": "Slovenia VAT 8.5%",
+			"account": "VAT 8.5%",
+			"rate": "8.5",
+			"isDefault": false
+		}
+	],
+	"SK": [
+		{
+			"title": "Slovakia VAT 20%",
+			"account": "VAT 20%",
+			"rate": "20.0",
+			"isDefault": true
+		},
+		{
+			"title": "Slovakia VAT 10%",
+			"account": "VAT 10%",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"SL": [
+		{
+			"title": "Sierra Leone Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"SN": [
+		{
+			"title": "Senegal Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"SO": [
+		{
+			"title": "Somalia Tax",
+			"account": "VAT",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"SR": [
+		{
+			"title": "Suriname Tax",
+			"account": "VAT",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"SV": [
+		{
+			"title": "El Salvador Tax",
+			"account": "VAT",
+			"rate": "13.0",
+			"isDefault": false
+		}
+	],
+	"SZ": [
+		{
+			"title": "Swaziland tax",
+			"account": "VAT",
+			"rate": "14.0",
+			"isDefault": false
+		}
+	],
+	"TD": [
+		{
+			"title": "Chad Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"TG": [
+		{
+			"title": "Togo Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"TH": [
+		{
+			"title": "Thailand Tax",
+			"account": "VAT",
+			"rate": "7.0",
+			"isDefault": false
+		}
+	],
+	"TJ": [
+		{
+			"title": "Tajikistan Tax",
+			"account": "VAT",
+			"rate": "20",
+			"isDefault": false
+		}
+	],
+	"TM": [
+		{
+			"title": "Turkmenistan Tax",
+			"account": "VAT",
+			"rate": "20.0",
+			"isDefault": false
+		}
+	],
+	"TN": [
+		{
+			"title": "Tunisia VAT 18%",
+			"account": "VAT 18%",
+			"rate": "18.0",
+			"isDefault": true
+		},
+		{
+			"title": "Tunisia VAT 12%",
+			"account": "VAT 12%",
+			"rate": "12.0",
+			"isDefault": false
+		},
+		{
+			"title": "Tunisia VAT 6%",
+			"account": "VAT 6%",
+			"rate": "6.0",
+			"isDefault": false
+		}
+	],
+	"TO": [
+		{
+			"title": "Tonga Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"TR": [
+		{
+			"title": "Turkey Tax",
+			"account": "VAT 18%",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"TT": [
+		{
+			"title": "Trinidad & Tobago Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"TW": [
+		{
+			"title": "Taiwan Tax",
+			"account": "VAT",
+			"rate": "5.0",
+			"isDefault": false
+		}
+	],
+	"TZ": [
+		{
+			"title": "Tanzania Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"UA": [
+		{
+			"title": "Ukraine Tax",
+			"account": "VAT",
+			"rate": "20.0",
+			"isDefault": false
+		}
+	],
+	"UG": [
+		{
+			"title": "Uganda Tax",
+			"account": "VAT",
+			"rate": "18.0",
+			"isDefault": false
+		}
+	],
+	"US": [
+		{
+			"title": "US ST 6%",
+			"account": "ST 6%",
+			"rate": "6.0",
+			"isDefault": true
+		},
+		{
+			"title": "US ST 4%",
+			"account": "ST 4%",
+			"rate": "4.0",
+			"isDefault": false
+		},
+		{
+			"title": "US ST 6.25%",
+			"account": "ST 6.25%",
+			"rate": "6.25",
+			"isDefault": false
+		}
+	],
+	"UY": [
+		{
+			"title": "Uruguay Tax",
+			"account": "VAT",
+			"rate": "22.0",
+			"isDefault": false
+		}
+	],
+	"UZ": [
+		{
+			"title": "Uzbekistan Tax",
+			"account": "VAT",
+			"rate": "20.0",
+			"isDefault": false
+		}
+	],
+	"VE": [
+		{
+			"title": "Venezuela Tax",
+			"account": "VAT",
+			"rate": "12.0",
+			"isDefault": false
+		}
+	],
+	"VN": [
+		{
+			"title": "Vietnam Tax",
+			"account": "VAT",
+			"rate": "10.0",
+			"isDefault": false
+		}
+	],
+	"VU": [
+		{
+			"title": "Vanuatu Tax",
+			"account": "VAT",
+			"rate": "12.5",
+			"isDefault": false
+		}
+	],
+	"XK": [
+		{
+			"title": "Kosovo Tax",
+			"account": "VAT",
+			"rate": "16.0",
+			"isDefault": false
+		}
+	],
+	"YE": [
+		{
+			"title": "Yemen Tax",
+			"account": "VAT",
+			"rate": "5.0",
+			"isDefault": false
+		}
+	],
+	"ZA": [
+		{
+			"title": "South Africa Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	],
+	"ZM": [
+		{
+			"title": "Zambia Tax",
+			"account": "VAT",
+			"rate": "16.0",
+			"isDefault": false
+		}
+	],
+	"ZW": [
+		{
+			"title": "Zimbabwe Tax",
+			"account": "VAT",
+			"rate": "15.0",
+			"isDefault": false
+		}
+	]
+}
