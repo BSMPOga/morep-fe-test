@@ -1,8 +1,0 @@
-pnpm-lock.yaml
-dist
-coverage
-node_modules
-
-test-results
-playwright-report
-src/styles/espresso.css
