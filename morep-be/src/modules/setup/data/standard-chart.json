@@ -1,0 +1,407 @@
+[
+	{
+		"name": "Application of Funds (Assets)",
+		"rootType": "Asset",
+		"isGroup": true,
+		"children": [
+			{
+				"name": "Current Assets",
+				"isGroup": true,
+				"children": [
+					{
+						"name": "Accounts Receivable",
+						"isGroup": true,
+						"children": [
+							{
+								"name": "Debtors",
+								"accountType": "Receivable"
+							}
+						]
+					},
+					{
+						"name": "Bank Accounts",
+						"accountType": "Bank",
+						"isGroup": true
+					},
+					{
+						"name": "Cash In Hand",
+						"accountType": "Cash",
+						"isGroup": true,
+						"children": [
+							{
+								"name": "Cash",
+								"accountType": "Cash"
+							}
+						]
+					},
+					{
+						"name": "Loans and Advances (Assets)",
+						"isGroup": true,
+						"children": [
+							{
+								"name": "Employee Advances",
+								"accountType": "Payable"
+							}
+						]
+					},
+					{
+						"name": "Securities and Deposits",
+						"isGroup": true,
+						"children": [
+							{
+								"name": "Earnest Money"
+							}
+						]
+					},
+					{
+						"name": "Prepaid Expenses"
+					},
+					{
+						"name": "Short-term Investments"
+					},
+					{
+						"name": "Stock Assets",
+						"accountType": "Stock",
+						"isGroup": true,
+						"children": [
+							{
+								"name": "Stock In Hand",
+								"accountType": "Stock"
+							},
+							{
+								"name": "Stock Delivered But Not Billed",
+								"accountType": "Stock Delivered But Not Billed"
+							}
+						]
+					},
+					{
+						"name": "Tax Assets",
+						"isGroup": true
+					}
+				]
+			},
+			{
+				"name": "Fixed Assets",
+				"isGroup": true,
+				"children": [
+					{
+						"name": "Capital Equipment",
+						"accountType": "Fixed Asset"
+					},
+					{
+						"name": "Electronic Equipment",
+						"accountType": "Fixed Asset"
+					},
+					{
+						"name": "Furniture and Fixtures",
+						"accountType": "Fixed Asset"
+					},
+					{
+						"name": "Office Equipment",
+						"accountType": "Fixed Asset"
+					},
+					{
+						"name": "Plants and Machineries",
+						"accountType": "Fixed Asset"
+					},
+					{
+						"name": "Buildings",
+						"accountType": "Fixed Asset"
+					},
+					{
+						"name": "Software",
+						"accountType": "Fixed Asset"
+					},
+					{
+						"name": "Accumulated Depreciation",
+						"accountType": "Accumulated Depreciation"
+					},
+					{
+						"name": "CWIP Account",
+						"accountType": "Capital Work in Progress"
+					}
+				]
+			},
+			{
+				"name": "Investments",
+				"isGroup": true
+			},
+			{
+				"name": "Temporary Accounts",
+				"isGroup": true,
+				"children": [
+					{
+						"name": "Temporary Opening",
+						"accountType": "Temporary"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Expenses",
+		"rootType": "Expense",
+		"isGroup": true,
+		"children": [
+			{
+				"name": "Direct Expenses",
+				"isGroup": true,
+				"children": [
+					{
+						"name": "Stock Expenses",
+						"isGroup": true,
+						"children": [
+							{
+								"name": "Cost of Goods Sold",
+								"accountType": "Cost of Goods Sold"
+							},
+							{
+								"name": "Expenses Included In Asset Valuation",
+								"accountType": "Expenses Included In Asset Valuation"
+							},
+							{
+								"name": "Expenses Included In Valuation",
+								"accountType": "Expenses Included In Valuation"
+							},
+							{
+								"name": "Stock Adjustment",
+								"accountType": "Stock Adjustment"
+							}
+						]
+					}
+				]
+			},
+			{
+				"name": "Indirect Expenses",
+				"isGroup": true,
+				"children": [
+					{
+						"name": "Administrative Expenses"
+					},
+					{
+						"name": "Commission on Sales"
+					},
+					{
+						"name": "Depreciation",
+						"accountType": "Depreciation"
+					},
+					{
+						"name": "Entertainment Expenses"
+					},
+					{
+						"name": "Freight and Forwarding Charges",
+						"accountType": "Chargeable"
+					},
+					{
+						"name": "Legal Expenses"
+					},
+					{
+						"name": "Marketing Expenses",
+						"accountType": "Chargeable"
+					},
+					{
+						"name": "Miscellaneous Expenses",
+						"accountType": "Chargeable"
+					},
+					{
+						"name": "Office Maintenance Expenses"
+					},
+					{
+						"name": "Office Rent"
+					},
+					{
+						"name": "Postal Expenses"
+					},
+					{
+						"name": "Print and Stationery"
+					},
+					{
+						"name": "Round Off",
+						"accountType": "Round Off"
+					},
+					{
+						"name": "Salary"
+					},
+					{
+						"name": "Sales Expenses"
+					},
+					{
+						"name": "Telephone Expenses"
+					},
+					{
+						"name": "Travel Expenses"
+					},
+					{
+						"name": "Utility Expenses"
+					},
+					{
+						"name": "Write Off"
+					},
+					{
+						"name": "Exchange Gain/Loss"
+					},
+					{
+						"name": "Interest Expense"
+					},
+					{
+						"name": "Bank Charges"
+					},
+					{
+						"name": "Gain/Loss on Asset Disposal"
+					},
+					{
+						"name": "Impairment"
+					},
+					{
+						"name": "Tax Expense"
+					},
+					{
+						"name": "Exchange Loss"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Income",
+		"rootType": "Income",
+		"isGroup": true,
+		"children": [
+			{
+				"name": "Direct Income",
+				"isGroup": true,
+				"children": [
+					{
+						"name": "Sales"
+					},
+					{
+						"name": "Service"
+					}
+				]
+			},
+			{
+				"name": "Indirect Income",
+				"isGroup": true,
+				"children": [
+					{
+						"name": "Interest Income"
+					},
+					{
+						"name": "Interest on Fixed Deposits"
+					},
+					{
+						"name": "Exchange Gain"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Source of Funds (Liabilities)",
+		"rootType": "Liability",
+		"isGroup": true,
+		"children": [
+			{
+				"name": "Current Liabilities",
+				"isGroup": true,
+				"children": [
+					{
+						"name": "Accounts Payable",
+						"isGroup": true,
+						"children": [
+							{
+								"name": "Creditors",
+								"accountType": "Payable"
+							},
+							{
+								"name": "Payroll Payable"
+							}
+						]
+					},
+					{
+						"name": "Accrued Expenses"
+					},
+					{
+						"name": "Customer Advances"
+					},
+					{
+						"name": "Stock Liabilities",
+						"isGroup": true,
+						"children": [
+							{
+								"name": "Stock Received But Not Billed",
+								"accountType": "Stock Received But Not Billed"
+							},
+							{
+								"name": "Asset Received But Not Billed",
+								"accountType": "Asset Received But Not Billed"
+							}
+						]
+					},
+					{
+						"name": "Duties and Taxes",
+						"accountType": "Tax",
+						"isGroup": true
+					},
+					{
+						"name": "Short-term Provisions"
+					},
+					{
+						"name": "Loans (Liabilities)",
+						"isGroup": true,
+						"children": [
+							{
+								"name": "Secured Loans"
+							},
+							{
+								"name": "Unsecured Loans"
+							},
+							{
+								"name": "Bank Overdraft Account"
+							}
+						]
+					}
+				]
+			},
+			{
+				"name": "Non-Current Liabilities",
+				"isGroup": true,
+				"children": [
+					{
+						"name": "Long-term Provisions"
+					},
+					{
+						"name": "Employee Benefits Obligation"
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Equity",
+		"rootType": "Equity",
+		"isGroup": true,
+		"children": [
+			{
+				"name": "Capital Stock",
+				"accountType": "Equity"
+			},
+			{
+				"name": "Dividends Paid",
+				"accountType": "Equity"
+			},
+			{
+				"name": "Opening Balance Equity",
+				"accountType": "Equity"
+			},
+			{
+				"name": "Retained Earnings",
+				"accountType": "Equity"
+			},
+			{
+				"name": "Revaluation Surplus",
+				"accountType": "Equity"
+			}
+		]
+	}
+]

@@ -1,0 +1,958 @@
+[
+	{
+		"name": "Abampere",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Acre",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Acre (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Ampere",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Ampere-Hour",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Ampere-Minute",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Ampere-Second",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Are",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Area",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Arshin",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Atmosphere",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Bar",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Barleycorn",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Barrel (Oil)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Barrel(Beer)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Biot",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Box",
+		"mustBeWholeNumber": true
+	},
+	{
+		"name": "Btu (It)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Btu (Mean)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Btu (Th)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Btu/Hour",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Btu/Minutes",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Btu/Seconds",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Bushel (UK)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Bushel (US Dry Level)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Caballeria",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Cable Length",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Cable Length (UK)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Cable Length (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Calibre",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Calorie (Food)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Calorie (It)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Calorie (Mean)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Calorie (Th)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Calorie/Seconds",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Carat",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Celsius",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Cental",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Centiarea",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Centigram/Litre",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Centilitre",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Centimeter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Chain",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Coulomb",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Cubic Centimeter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Cubic Decimeter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Cubic Foot",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Cubic Inch",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Cubic Meter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Cubic Millimeter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Cubic Yard",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Cup",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Cycle/Second",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Day",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Decigram/Litre",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Decilitre",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Decimeter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Dekagram/Litre",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Dram",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Dyne",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "EMU Of Charge",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "EMU of current",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Ells (UK)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Ems(Pica)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Erg",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Fahrenheit",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Faraday",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Fathom",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Fluid Ounce (UK)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Fluid Ounce (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Foot",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Foot Of Water",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Foot/Minute",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Foot/Second",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Furlong",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Gallon (UK)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Gallon Dry (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Gallon Liquid (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Gamma",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Gauss",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Grain",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Grain/Cubic Foot",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Grain/Gallon (UK)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Grain/Gallon (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Gram",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Gram-Force",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Gram/Cubic Centimeter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Gram/Cubic Meter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Gram/Cubic Millimeter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Gram/Litre",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Hand",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Hectare",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Hectogram/Litre",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Hectometer",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Hectopascal",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Hertz",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Horsepower",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Horsepower-Hours",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Hour",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Hundredweight (UK)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Hundredweight (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Iches Of Water",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Inch",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Inch Pound-Force",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Inch/Minute",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Inch/Second",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Inches Of Mercury",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Joule",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Joule/Meter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kelvin",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kg",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kiloampere",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kilocalorie",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kilocoulomb",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kilogram-Force",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kilogram/Cubic Centimeter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kilogram/Cubic Meter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kilogram/Litre",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kilohertz",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kilojoule",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kilometer",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kilometer/Hour",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kilopascal",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kilopond",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kilopound-Force",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kilowatt",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kilowatt-Hour",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Kip",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Knot",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Link",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Litre",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Litre-Atmosphere",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Megacoulomb",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Megagram/Litre",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Megahertz",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Megajoule",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Megawatt",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Meter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Meter Of Water",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Meter/Second",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Microbar",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Microgram",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Microgram/Litre",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Micrometer",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Microsecond",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Mile",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Mile (Nautical)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Mile/Hour",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Mile/Minute",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Mile/Second",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Milibar",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Milliampere",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Millicoulomb",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Milligram",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Milligram/Cubic Centimeter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Milligram/Cubic Meter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Milligram/Cubic Millimeter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Milligram/Litre",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Millihertz",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Millilitre",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Millimeter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Millimeter Of Mercury",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Millimeter Of Water",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Millisecond",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Minute",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Nanocoulomb",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Nanogram/Litre",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Nanohertz",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Nanometer",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Nanosecond",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Newton",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Nos",
+		"mustBeWholeNumber": true
+	},
+	{
+		"name": "Ounce",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Ounce-Force",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Ounce/Cubic Foot",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Ounce/Cubic Inch",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Ounce/Gallon (UK)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Ounce/Gallon (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Pair",
+		"mustBeWholeNumber": true
+	},
+	{
+		"name": "Parts Per Million",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Pascal",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Peck (UK)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Peck (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Percent",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Pint (UK)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Pint (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Pint, Dry (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Pint, Liquid (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Pond",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Pood",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Pound",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Pound-Force",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Pound/Cubic Foot",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Pound/Cubic Inch",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Pound/Cubic Yard",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Pound/Gallon (UK)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Pound/Gallon (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Poundal",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Psi/1000 Feet",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Quart (UK)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Quart Dry (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Quart Liquid (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Quintal",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Rod",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Sazhen",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Second",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Set",
+		"mustBeWholeNumber": true
+	},
+	{
+		"name": "Slug",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Slug/Cubic Foot",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Square Centimeter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Square Foot",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Square Inch",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Square Kilometer",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Square Meter",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Square Mile",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Square Yard",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Stone",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Tablespoon (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Teaspoon",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Technical Atmosphere",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Tesla",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Ton (Long)/Cubic Yard",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Ton (Short)/Cubic Yard",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Ton-Force (UK)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Ton-Force (US)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Tonne",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Tonne-Force(Metric)",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Torr",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Unit",
+		"mustBeWholeNumber": true
+	},
+	{
+		"name": "Vara",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Versta",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Volt-Ampere",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Watt",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Watt-Hour",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Wavelength In Gigametres",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Wavelength In Kilometres",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Wavelength In Megametres",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Week",
+		"mustBeWholeNumber": false
+	},
+	{
+		"name": "Yard",
+		"mustBeWholeNumber": false
+	}
+]

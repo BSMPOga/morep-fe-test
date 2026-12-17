@@ -1,0 +1,2 @@
+/* Frappe UI's base stylesheet: the Inter font and the Tailwind layers. Every design token comes from the preset. */
+@import "frappe-ui/style.css";

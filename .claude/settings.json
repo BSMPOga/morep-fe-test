@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -p \"require\\('typeorm/package.json'\\).version\")",
+      "Bash(pg_isready)",
+      "Bash(redis-cli ping *)",
+      "mcp__claude-artifacts__publish_files",
+      "mcp__claude_ai_Claude_Docs__update",
+      "mcp__claude_ai_Claude_Docs__batch",
+      "mcp__claude-artifacts__create_from_type"
+    ]
+  }
+}

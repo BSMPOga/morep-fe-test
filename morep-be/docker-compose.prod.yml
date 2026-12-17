@@ -1,0 +1,36 @@
+# Production on one server: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Caddy is the only service open to the internet. It serves HTTPS for APP_DOMAIN (web) and API_DOMAIN (api).
+services:
+  redis:
+    ports: !reset []
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+
+  api:
+    ports: !reset []
+    restart: unless-stopped
+
+  web:
+    ports: !reset []
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?set APP_DOMAIN in .env}
+      API_DOMAIN: ${API_DOMAIN:?set API_DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - api
+      - web
+
+volumes:
+  redis-data:
+  caddy-data:
