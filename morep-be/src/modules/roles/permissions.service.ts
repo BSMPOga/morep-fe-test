@@ -14,15 +14,17 @@ export class PermissionsService {
 	constructor(private readonly dataSource: DataSource) {}
 
 	can(companyId: string, userId: string, resource: Resource, action: Action): Promise<boolean> {
-		return this.dataSource
-			.getRepository(RolePermission)
-			.createQueryBuilder("rp")
-			.innerJoin(UserRole, "ur", "ur.roleId = rp.roleId")
-			// A module switched off for the company is refused (docs/modules/multi-company.md).
-			.innerJoin(Company, "c", "c.id = ur.companyId AND NOT (rp.resource = ANY(c.disabledModules))")
-			.where("ur.userId = :userId AND ur.companyId = :companyId", { userId, companyId })
-			.andWhere("rp.resource = :resource AND rp.action = :action", { resource, action })
-			.getExists();
+		return (
+			this.dataSource
+				.getRepository(RolePermission)
+				.createQueryBuilder("rp")
+				.innerJoin(UserRole, "ur", "ur.roleId = rp.roleId")
+				// A module switched off for the company is refused (docs/modules/multi-company.md).
+				.innerJoin(Company, "c", "c.id = ur.companyId AND NOT (rp.resource = ANY(c.disabledModules))")
+				.where("ur.userId = :userId AND ur.companyId = :companyId", { userId, companyId })
+				.andWhere("rp.resource = :resource AND rp.action = :action", { resource, action })
+				.getExists()
+		);
 	}
 
 	async assert(companyId: string, userId: string, resource: Resource, action: Action): Promise<void> {

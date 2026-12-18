@@ -10,6 +10,8 @@ export interface UserRow extends Record<string, unknown> {
 	verified: boolean;
 	createdAt: string;
 	roles: { id: string; name: string }[];
+	// Every role is a System Manager role inherited from a parent company.
+	inherited: boolean;
 }
 
 export interface RoleRow extends Record<string, unknown> {

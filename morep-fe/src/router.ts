@@ -44,6 +44,7 @@ const routes: RouteRecordRaw[] = [
 			{ path: "", redirect: "/desk/setup" },
 			desk("setup", () => import("./pages/setup/HomePage.vue")),
 			desk("company", () => import("./pages/setup/CompanyPage.vue")),
+			desk("companies", () => import("./pages/setup/CompaniesPage.vue")),
 			desk("preferences", () => import("./pages/setup/PreferencesPage.vue")),
 			desk("user", () => import("./pages/users/UserList.vue")),
 			desk("user/new", () => import("./pages/users/UserForm.vue")),

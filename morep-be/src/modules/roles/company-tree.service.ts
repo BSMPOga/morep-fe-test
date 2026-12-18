@@ -10,7 +10,10 @@ export class CompanyTreeService {
 	constructor(private readonly dataSource: DataSource) {}
 
 	// The company and every company below it, parents before children.
-	async subtree(m: EntityManager, companyId: string): Promise<{ id: string; parentCompanyId: string | null }[]> {
+	async subtree(
+		m: EntityManager,
+		companyId: string,
+	): Promise<{ id: string; parentCompanyId: string | null }[]> {
 		return m.query(
 			`WITH RECURSIVE down AS (
 				SELECT id, "parentCompanyId", 0 AS depth FROM companies WHERE id = $1
@@ -66,7 +69,9 @@ export class CompanyTreeService {
 		const managerRoles = await m.find(Role, { where: { companyId: In(ids), isSystem: true } });
 		const managerRole = new Map(managerRoles.map((role) => [role.companyId, role.id]));
 		const holders = new Map<string, Set<string>>(ids.map((id) => [id, new Set<string>()]));
-		for (const row of await m.find(UserRole, { where: { roleId: In(managerRoles.map((role) => role.id)) } })) {
+		for (const row of await m.find(UserRole, {
+			where: { roleId: In(managerRoles.map((role) => role.id)) },
+		})) {
 			holders.get(row.companyId)?.add(row.userId);
 		}
 		const added: Partial<UserRole>[] = [];

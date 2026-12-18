@@ -47,15 +47,15 @@ Decisions (user, 2026-12-17):
 
 ## API
 
-| Method and path                  | Permission         | Purpose                                                   |
-| -------------------------------- | ------------------ | --------------------------------------------------------- |
-| `GET /company/mine`              | signed in          | Companies the user belongs to, with the current one       |
-| `POST /auth/switch-company`      | signed in          | New token pair for another company the user belongs to    |
-| `GET /company/children`          | `core` read        | Every company below the current one, with its toggles     |
-| `POST /company/children`         | System Manager     | Create a child company of the current one                 |
-| `PUT /company/:id/modules`       | System Manager     | Set a company's switched-off modules (rule 5)             |
-| `POST /users/add-existing`       | `core` create      | Add a user from the same tree, with roles (rule 6)        |
-| `DELETE /users/:id/membership`   | `core` delete      | Remove a user from the current company (rule 7)           |
+| Method and path                | Permission     | Purpose                                                |
+| ------------------------------ | -------------- | ------------------------------------------------------ |
+| `GET /company/mine`            | signed in      | Companies the user belongs to, with the current one    |
+| `POST /auth/switch-company`    | signed in      | New token pair for another company the user belongs to |
+| `GET /company/children`        | `core` read    | Every company below the current one, with its toggles  |
+| `POST /company/children`       | System Manager | Create a child company of the current one              |
+| `PUT /company/:id/modules`     | System Manager | Set a company's switched-off modules (rule 5)          |
+| `POST /users/add-existing`     | `core` create  | Add a user from the same tree, with roles (rule 6)     |
+| `DELETE /users/:id/membership` | `core` delete  | Remove a user from the current company (rule 7)        |
 
 `GET /users` and `GET /users/:id` show each user's roles in the current company and whether their access there is
 inherited.
@@ -63,6 +63,8 @@ inherited.
 ## Screens
 
 - The account menu in the desk rail lists the user's companies. Choosing one switches and reloads the desk.
+- A switched-off module leaves the desk rail and the setup home, even where some of its pages belong to a
+  resource that is still on (Manufacturing holds Material Request, a stock page).
 - Setup > Companies: the companies below the current one, Add Company, and module switches per company.
 - Users: Add Existing User, an "Inherited" badge, and Remove from Company.
 

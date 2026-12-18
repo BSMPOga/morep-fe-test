@@ -36,6 +36,7 @@ export const MODULES: DeskModule[] = [
 		entries: [
 			{ label: "Home", icon: "lucide-house", to: "/desk/setup" },
 			{ label: "Company", icon: "lucide-building-2", to: "/desk/company" },
+			{ label: "Companies", icon: "lucide-network", to: "/desk/companies", needs: ["core", "read"] },
 			{ label: "Preferences", icon: "lucide-settings-2", to: "/desk/preferences" },
 			{ label: "Users", icon: "lucide-users", to: "/desk/user", needs: ["core", "read"] },
 			{ label: "Employee", icon: "lucide-id-card", to: "/desk/employee", needs: ["setup", "read"] },

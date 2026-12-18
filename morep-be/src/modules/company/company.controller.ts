@@ -1,4 +1,15 @@
-import { Body, Controller, ForbiddenException, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, UseGuards } from "@nestjs/common";
+import {
+	Body,
+	Controller,
+	ForbiddenException,
+	Get,
+	HttpCode,
+	Param,
+	ParseUUIDPipe,
+	Post,
+	Put,
+	UseGuards,
+} from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { ClsService } from "nestjs-cls";
 import { DataSource, In, Repository } from "typeorm";
@@ -45,7 +56,9 @@ export class CompanyController {
 	}
 
 	private async assertSystemManager(companyId = this.companyId) {
-		if (!(await this.tree.isSystemManager(this.dataSource.manager, companyId, this.cls.get<string>("userId")))) {
+		if (
+			!(await this.tree.isSystemManager(this.dataSource.manager, companyId, this.cls.get<string>("userId")))
+		) {
 			throw new ForbiddenException(PERMISSION_DENIED);
 		}
 	}
@@ -65,7 +78,9 @@ export class CompanyController {
 	// The companies the user can switch to (docs/modules/multi-company.md).
 	@Get("mine")
 	async mine(): Promise<CompanySummary[]> {
-		return (await this.tree.mine(this.cls.get<string>("userId"))).map((company) => summary(company, this.companyId));
+		return (await this.tree.mine(this.cls.get<string>("userId"))).map((company) =>
+			summary(company, this.companyId),
+		);
 	}
 
 	// Every company below the current one.
@@ -76,7 +91,9 @@ export class CompanyController {
 			.map((row) => row.id)
 			.filter((id) => id !== this.companyId);
 		if (!ids.length) return [];
-		return (await this.companies.find({ where: { id: In(ids) }, order: { name: "ASC" } })).map((c) => summary(c));
+		return (await this.companies.find({ where: { id: In(ids) }, order: { name: "ASC" } })).map((c) =>
+			summary(c),
+		);
 	}
 
 	@Post("children")

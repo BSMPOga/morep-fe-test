@@ -22,6 +22,7 @@ interface Step {
 
 const router = useRouter();
 const companyName = ref("");
+const disabledModules = ref<string[]>([]);
 const steps = ref<Step[]>([]);
 
 const MODULE_ROWS = [
@@ -48,6 +49,10 @@ const MODULE_ROWS = [
 	},
 	{ label: "Assets", tagline: "Track what your business owns", icon: "lucide-hand-coins", to: "/desk/asset" },
 ];
+// Modules the company has switched off are not offered.
+const moduleRows = computed(() =>
+	MODULE_ROWS.filter((row) => !disabledModules.value.includes(row.label.toLowerCase())),
+);
 
 const greeting = computed(() => {
 	const hour = new Date().getHours();
@@ -65,7 +70,9 @@ const quietly = async <T,>(load: () => Promise<T>, fallback: T) => {
 };
 
 onMounted(async () => {
-	companyName.value = (await quietly(getCompany, null))?.name ?? "";
+	const current = await quietly(getCompany, null);
+	companyName.value = current?.name ?? "";
+	disabledModules.value = current?.disabledModules ?? [];
 	const found: Step[] = [];
 	if (can("core", "create")) {
 		// Counts come from one-row pages; nothing reads the whole list.
@@ -186,7 +193,7 @@ onMounted(async () => {
 				</div>
 
 				<ul class="flex flex-col">
-					<li v-for="row in MODULE_ROWS" :key="row.label">
+					<li v-for="row in moduleRows" :key="row.label">
 						<router-link
 							v-if="row.to"
 							:to="row.to"

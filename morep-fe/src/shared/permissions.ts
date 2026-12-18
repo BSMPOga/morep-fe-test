@@ -45,6 +45,12 @@ export const inviteUserSchema = z.object({
 	roleIds: z.array(z.uuid()).min(1),
 });
 
+// Adds a user who already belongs to a company in the same tree (docs/modules/multi-company.md).
+export const addExistingUserSchema = z.object({
+	email: z.email().transform((value) => value.toLowerCase()),
+	roleIds: z.array(z.uuid()).min(1),
+});
+
 export const updateUserSchema = z.object(personName);
 
 export const setUserRolesSchema = z.object({
@@ -54,5 +60,6 @@ export const setUserRolesSchema = z.object({
 export type CreateRoleInput = z.infer<typeof createRoleSchema>;
 export type SetPermissionsInput = z.infer<typeof setPermissionsSchema>;
 export type InviteUserInput = z.infer<typeof inviteUserSchema>;
+export type AddExistingUserInput = z.infer<typeof addExistingUserSchema>;
 export type SetUserRolesInput = z.infer<typeof setUserRolesSchema>;
 export type UpdateUserInput = z.infer<typeof updateUserSchema>;

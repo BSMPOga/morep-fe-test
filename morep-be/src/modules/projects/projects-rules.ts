@@ -145,7 +145,8 @@ const checkDates = (input: Row, start: string, end: string, label: string) => {
 async function checkUsers(m: EntityManager, companyId: string, rows: Row[]) {
 	const seen = new Set<string>();
 	for (const [index, row] of rows.entries()) {
-		if (!(await m.existsBy(UserRole, { companyId, userId: row.userId }))) throw invalid(`Row ${index + 1}: User does not exist`);
+		if (!(await m.existsBy(UserRole, { companyId, userId: row.userId })))
+			throw invalid(`Row ${index + 1}: User does not exist`);
 		if (seen.has(row.userId)) throw invalid(`Row ${index + 1}: User is listed twice`);
 		seen.add(row.userId);
 	}

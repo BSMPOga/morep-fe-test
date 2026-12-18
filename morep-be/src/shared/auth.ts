@@ -25,12 +25,24 @@ export const tokenSchema = z.object({
 });
 
 // Multi-company (docs/modules/multi-company.md).
-export const MODULE_TOGGLES = ["buying", "selling", "assets", "stock", "manufacturing", "projects", "accounts"] as const;
+export const MODULE_TOGGLES = [
+	"buying",
+	"selling",
+	"assets",
+	"stock",
+	"manufacturing",
+	"projects",
+	"accounts",
+] as const;
 export type ModuleToggle = (typeof MODULE_TOGGLES)[number];
 
 export const switchCompanySchema = z.object({ companyId: z.uuid() });
 
-export const createChildCompanySchema = registerSchema.pick({ companyName: true, country: true, currency: true });
+export const createChildCompanySchema = registerSchema.pick({
+	companyName: true,
+	country: true,
+	currency: true,
+});
 
 export const companyModulesSchema = z.object({
 	disabledModules: z.array(z.enum(MODULE_TOGGLES)).transform((list) => [...new Set(list)]),

@@ -57,10 +57,7 @@ export class UsersService {
 	// One page of the list screen. Filters: fullName and email match part of the text; status is Active or Awaiting
 	// verification.
 	async page(companyId: string, query: ListPageQuery): Promise<{ rows: UserView[]; total: number }> {
-		const qb = this.dataSource
-			.getRepository(User)
-			.createQueryBuilder("user")
-			.where(MEMBER, { companyId });
+		const qb = this.dataSource.getRepository(User).createQueryBuilder("user").where(MEMBER, { companyId });
 		const { fullName, email, status, ...rest } = query.filters;
 		const unknown = Object.keys(rest)[0];
 		if (unknown)
@@ -93,10 +90,7 @@ export class UsersService {
 
 	// A user picker's search, by name or email.
 	async options(companyId: string, query: OptionsQuery): Promise<{ id: string; name: string }[]> {
-		const qb = this.dataSource
-			.getRepository(User)
-			.createQueryBuilder("user")
-			.where(MEMBER, { companyId });
+		const qb = this.dataSource.getRepository(User).createQueryBuilder("user").where(MEMBER, { companyId });
 		if (query.ids) qb.andWhere("user.id IN (:...ids)", { ids: query.ids });
 		else if (query.q) {
 			qb.andWhere("(CONCAT_WS(' ', user.firstName, user.lastName) ILIKE :q OR user.email ILIKE :q)", {
@@ -125,19 +119,19 @@ export class UsersService {
 		return users.map((user) => {
 			const mine = links.filter((link) => link.userId === user.id);
 			return {
-			id: user.id,
-			firstName: user.firstName,
-			lastName: user.lastName,
-			fullName: displayName(user),
-			email: user.email,
-			verified: user.emailVerifiedAt !== null,
-			createdAt: user.createdAt,
-			roles: mine
-				.map((link) => roleById.get(link.roleId))
-				.filter((role): role is Role => role !== undefined)
-				.map((role) => ({ id: role.id, name: role.name })),
-			inherited: mine.length > 0 && mine.every((link) => link.inherited),
-		};
+				id: user.id,
+				firstName: user.firstName,
+				lastName: user.lastName,
+				fullName: displayName(user),
+				email: user.email,
+				verified: user.emailVerifiedAt !== null,
+				createdAt: user.createdAt,
+				roles: mine
+					.map((link) => roleById.get(link.roleId))
+					.filter((role): role is Role => role !== undefined)
+					.map((role) => ({ id: role.id, name: role.name })),
+				inherited: mine.length > 0 && mine.every((link) => link.inherited),
+			};
 		});
 	}
 
@@ -147,7 +141,8 @@ export class UsersService {
 			where: { id: userId },
 			...(lock ? { lock: { mode: "pessimistic_write" as const } } : {}),
 		});
-		if (!user || !(await this.tree.isMember(companyId, userId, m))) throw new NotFoundException("User not found");
+		if (!user || !(await this.tree.isMember(companyId, userId, m)))
+			throw new NotFoundException("User not found");
 		return user;
 	}
 
@@ -185,7 +180,8 @@ export class UsersService {
 				.select("DISTINCT ur.companyId", "companyId")
 				.where("ur.userId = :userId", { userId })
 				.getRawMany<{ companyId: string }>();
-			if (companies.length <= 1) throw new BusinessRuleException("A user must belong to at least one company");
+			if (companies.length <= 1)
+				throw new BusinessRuleException("A user must belong to at least one company");
 			await m.delete(UserRole, { companyId, userId, inherited: false });
 			await this.tree.sync(m, companyId);
 			await this.assertManagerLeft(m, companyId);

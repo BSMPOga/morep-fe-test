@@ -4,7 +4,7 @@ import { computed, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import mark from "../assets/morep-mark.png";
 import { can } from "../modules/access/access";
-import { getCompany } from "../modules/company/company.api";
+import { getCompany, loadMyCompanies, myCompanies, switchCompany } from "../modules/company/company.api";
 import { clearSession } from "../session";
 import NotificationBell from "./NotificationBell.vue";
 import { MODULES, isGroup, moduleForPath, type DeskModule, type NavGroup, type NavLink } from "./registry";
@@ -13,13 +13,32 @@ import { MODULES, isGroup, moduleForPath, type DeskModule, type NavGroup, type N
 const route = useRoute();
 const router = useRouter();
 const companyName = ref("");
+// Modules the company has switched off (docs/modules/multi-company.md in morep-be) leave the rail, even when some of
+// their pages belong to a resource that is still on.
+const disabledModules = ref<string[]>([]);
+
+// The account menu: the current company, the others to switch to, and sign out.
+const accountOptions = computed(() => [
+	{ label: companyName.value || "Company", disabled: true },
+	...myCompanies.value
+		.filter((company) => !company.current)
+		.map((company) => ({
+			label: `Switch to ${company.name}`,
+			onClick: () => void switchCompany(company.id),
+		})),
+	{ label: "Sign out", onClick: signOut },
+]);
 
 const allowed = (link: NavLink) => !link.needs || can(...link.needs);
 const visibleEntries = (module: DeskModule) =>
 	module.entries
 		.map((entry) => (isGroup(entry) ? { ...entry, children: entry.children.filter(allowed) } : entry))
 		.filter((entry) => (isGroup(entry) ? entry.children.length > 0 : allowed(entry)));
-const modules = computed(() => MODULES.filter((module) => visibleEntries(module).length > 0));
+const modules = computed(() =>
+	MODULES.filter(
+		(module) => !disabledModules.value.includes(module.key) && visibleEntries(module).length > 0,
+	),
+);
 const current = computed(() => moduleForPath(route.path));
 const entries = computed(() => visibleEntries(current.value));
 
@@ -49,7 +68,10 @@ function signOut() {
 
 onMounted(async () => {
 	try {
-		companyName.value = (await getCompany()).name;
+		const company = await getCompany();
+		companyName.value = company.name;
+		disabledModules.value = company.disabledModules;
+		await loadMyCompanies();
 	} catch {
 		// The avatar falls back to a generic mark.
 	}
@@ -79,12 +101,7 @@ onMounted(async () => {
 			</router-link>
 			<div class="mt-auto flex flex-col items-center gap-2">
 				<NotificationBell />
-				<Dropdown
-					:options="[
-						{ label: companyName || 'Company', disabled: true },
-						{ label: 'Sign out', onClick: signOut },
-					]"
-				>
+				<Dropdown :options="accountOptions">
 					<button
 						type="button"
 						class="flex size-8 items-center justify-center rounded-full bg-surface-violet-2 text-sm font-medium text-ink-violet-7"

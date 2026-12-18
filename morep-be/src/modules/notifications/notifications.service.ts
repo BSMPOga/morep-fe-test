@@ -241,9 +241,12 @@ export class NotificationsService {
 			ids.size || addresses.size
 				? await m
 						.createQueryBuilder(User, "u")
-						.where(`EXISTS (SELECT 1 FROM user_roles ur WHERE ur."userId" = u.id AND ur."companyId" = :companyId)`, {
-							companyId: fired.companyId,
-						})
+						.where(
+							`EXISTS (SELECT 1 FROM user_roles ur WHERE ur."userId" = u.id AND ur."companyId" = :companyId)`,
+							{
+								companyId: fired.companyId,
+							},
+						)
 						.andWhere("(u.id IN (:...ids) OR u.email IN (:...addresses))", {
 							ids: ids.size ? [...ids] : [null],
 							addresses: addresses.size ? [...addresses] : [""],

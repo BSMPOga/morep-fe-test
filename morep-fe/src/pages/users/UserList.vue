@@ -32,7 +32,9 @@ async function load(append = false) {
 		const loaded = page.rows.map((user) => ({
 			...user,
 			status: user.verified ? "Active" : "Awaiting verification",
-			roleNames: user.roles.map((role) => role.name).join(", ") || "No roles",
+			roleNames:
+				(user.roles.map((role) => role.name).join(", ") || "No roles") +
+				(user.inherited ? " (inherited)" : ""),
 		}));
 		const shown = new Set(append ? rows.value.map((row) => row.id) : []);
 		rows.value = [...(append ? rows.value : []), ...loaded.filter((row) => !shown.has(row.id))];

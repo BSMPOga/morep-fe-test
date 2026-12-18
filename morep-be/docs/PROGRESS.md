@@ -26,6 +26,7 @@
 | data import           | Done (2026-12-15, approved 2026-12-17). Platform feature 4 of 6. See `docs/modules/data-import.md`                    |
 | notifications         | Done (2026-12-16, approved 2026-12-17). Platform feature 5 of 6. See `docs/modules/notifications.md`                  |
 | report builder        | Done (2026-12-17, approved 2026-12-17). Platform feature 6 of 6. See `docs/modules/report-builder.md`                 |
+| multi-company         | Done (2026-12-18), awaiting approval. Gap 1 of the ERPNext gap list. See `docs/modules/multi-company.md`              |
 
 ## Decisions
 
@@ -760,3 +761,25 @@ manufacturing-reports.service.ts,manufacturing.controller.ts}`. Migration `17640
   - `pnpm check` passes in both repos.
   - Migration `1764700000000-ReportBuilder` applies on an empty database with no drift, then reverts and reapplies.
   - Playwright: 21 of 27 pass, including the new report builder spec. The same six specs fail as before.
+
+## 2026-12-18: multi-company (`docs/modules/multi-company.md`)
+
+Gap 1 of "Closing the ERPNext gaps" in `PLAN.md`. Decisions (user, 2026-12-17): users can belong to several companies;
+companies form a tree; a parent's System Manager inherits every company below it and manages its users, settings and
+module toggles.
+
+- Migration `1764800000000-MultiCompany`: `companies.parentCompanyId`, `companies.disabledModules`,
+  `user_roles.inherited`. No new tables: membership is "holds a role in the company".
+- `CompanyTreeService.sync` rebuilds inherited System Manager rows for a whole tree inside the changing transaction,
+  under a lock on the root company. Because inherited roles are ordinary `user_roles` rows, permissions, workflow
+  actors, notification recipients and saved-report visibility needed no change.
+- Every lookup that used `users.companyId` as membership now checks `user_roles` (projects, HR, employee, maintenance
+  team, user permissions, workflow mail, notification recipients). `users.companyId` is now the company login opens.
+- `AuthGuard` checks membership on every request, so removing a user takes effect at once (one indexed query).
+- `PermissionsService` refuses switched-off resources; `/users/me/permissions` leaves them out.
+- Web: account menu company switcher, Setup > Companies (add company, module switches, open), Add Existing User and
+  Remove from Company on the user form, "(inherited)" in the user list. A switched-off module leaves the rail and the
+  setup home.
+- Gate: API 288 (6 new), web unit 132 (2 new), `pnpm check` in both repos, migration applies, reverts and reapplies
+  with no drift. Playwright 22/28; the 6 failures are the known ones (accounts, banking, documents,
+  manufacturing-extended, setup x2).
